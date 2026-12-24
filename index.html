@@ -179,6 +179,8 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;text-wrap:balance;margi
 .card p{margin:0;font-size:.9rem;color:var(--ink-2)}
 .card .when{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);display:flex;align-items:center;gap:.4rem;margin-bottom:.5rem}
 .card .when .ic{color:var(--accent)}
+.card h3 a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.card h3 a:hover{color:var(--accent);border-bottom-color:var(--accent)}
 
 .honors{list-style:none;margin:0;padding:0}
 .honors li{display:grid;grid-template-columns:1.4rem 4rem 1fr;gap:.8rem;align-items:baseline;padding-block:.7rem;border-top:1px solid var(--line);font-size:.94rem;color:var(--ink-2)}
@@ -591,7 +593,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:baseline;p
     <div class="grid2">
       <div class="card"><span class="when"><svg class="ic"><use href="#i-mail"/></svg>Email</span><h3 class="todo">your-public-address@example.com</h3><p>Shown as text so visitors can copy it.</p></div>
       <div class="card"><span class="when"><svg class="ic"><use href="#i-ext"/></svg>LinkedIn</span><h3 class="todo">linkedin.com/in/…</h3><p>Professional background and recommendations.</p></div>
-      <div class="card"><span class="when"><svg class="ic"><use href="#i-book"/></svg>Scholarly</span><h3 class="todo">ORCID · Google Scholar</h3><p>Publication record.</p></div>
+      <div class="card"><span class="when"><svg class="ic"><use href="#i-book"/></svg>ORCID</span><h3><a href="https://orcid.org/0009-0001-2155-0912" target="_blank" rel="noopener">0009-0001-2155-0912</a></h3><p>Publication record. <span class="todo">Google Scholar.</span></p></div>
       <div class="card"><span class="when"><svg class="ic"><use href="#i-code"/></svg>Code</span><h3 class="todo">github.com/…</h3><p>EnzyHTP contributions and analysis code.</p></div>
     </div>
   </div>
