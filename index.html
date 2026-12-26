@@ -194,8 +194,6 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;text-wrap:balance;margi
 .clip a.thumb{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;max-width:100%;background:var(--surface-2);border-bottom:1px solid var(--line);color:var(--accent);text-decoration:none}
 .clip a.thumb span{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;border:1.5px solid currentColor;transition:transform .2s ease}
 .clip a.thumb:hover span{transform:scale(1.1)}
-.clip a.thumb.has-thumb{background-size:cover;background-position:center}
-.clip a.thumb.has-thumb span{background:rgba(10,24,40,.5);color:#fff;border-color:rgba(255,255,255,.85)}
 .clip a.thumb .ic{width:1.2rem;height:1.2rem;fill:currentColor;transform:translateX(1px)}
 .clip .body{padding:.85rem 1rem 1rem}
 .clip h3{font-size:.98rem;margin:.15rem 0 .2rem}
@@ -230,9 +228,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:baseline;p
   @keyframes rise{from{opacity:.3;transform:translateY(10px)}to{opacity:1;transform:none}}
 }
 @media (prefers-reduced-motion:reduce){.ctl[data-pause]{display:none}}
+
+.clip a.thumb.has-thumb{background-size:cover;background-position:center}
+.clip a.thumb.has-thumb span{background:rgba(8,18,32,.55);border-radius:50%}
 </style>
 </head>
 <body>
+
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6" pathLength="1"/><path pathLength="1" d="M4.500 20c.8-3.800 3.800-5.800 7.500-5.800s6.700 2 7.500 5.800"/></symbol>
@@ -317,7 +319,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:baseline;p
     <div class="pub">
       <canvas data-scene="xsec" data-w="100" data-h="100" role="img" aria-label="Rotating cross-section of a sheathed flagellar filament"></canvas>
       <div>
-        <p class="cite">Zhang, S.*, <span class="todo">et al.</span> “Structures of the sheathed flagellum reveal mechanisms of assembly and rotation in <em>Vibrio cholerae</em>.” <em>Nature Microbiology</em> (2025).</p>
+        <p class="cite">Guo, W., <b>Zhang, S.</b>*, Park, J. H., Stanton, V., Asp, M., Herrera, H., Tai, J.-S. B., Yue, J., Wang, J., Guo, J., Kumar, R., Botting, J. M., Wu, S., Yan, J., Klose, K. E., Yildiz, F. H., &amp; Liu, J. “Structures of the sheathed flagellum reveal mechanisms of assembly and rotation in <em>Vibrio cholerae</em>.” <em>Nature Microbiology</em> <b>10</b>, 3305–3314 (2025).</p>
         <div class="meta"><span class="flag">* Co-first author</span><span>DOI 10.1038/s41564-025-02161-x</span></div>
         <div class="out">
           <a class="chip" href="https://doi.org/10.1038/s41564-025-02161-x"><svg class="ic"><use href="#i-ext"/></svg>Read at Nature Microbiology</a>
@@ -332,7 +334,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:baseline;p
       <div class="rail"><span class="org">2025 — 2029</span>Cambridge, MA</div>
       <div>
         <h3>Harvard University</h3>
-        <div class="role">A.B. Candidate, intended Chemistry and Economics</div>
+        <div class="role">A.B. Candidate, Chemistry and Economics</div>
         <ul><li>Expected May 2029</li></ul>
         <details class="course">
           <summary>Selected coursework</summary>
@@ -355,12 +357,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:baseline;p
         <span class="when"><svg class="ic"><use href="#i-medal"/></svg>2025 · Harvard Chem 10</span>
         <h3>Best Poster Award</h3>
         <p>“Effects of Mutations on the Bond Dipoles and Electronic Stabilization Energy of Fructose 1,6-Bisphosphate Aldolase.”</p>
-        <div class="out"><a class="chip todo" href="#academics"><svg class="ic"><use href="#i-doc"/></svg>Poster PDF</a></div>
+        <div class="out"><a class="chip" href="chem10-presentation.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-doc"/></svg>Final presentation (PDF)</a></div>
       </div>
       <div class="card">
         <span class="when">Oct 2026 · University of Pennsylvania</span>
         <h3>National Research Conference at Penn (NRCP)</h3>
         <p>“Dissecting Structural Determinants of Biased Signaling in RXFP1.” Poster presentation in the Biological and Chemical Sciences division, with James Osei-Owusu and Andrew C. Kruse.</p>
+        <div class="out"><a class="chip" href="nrcp-poster.jpg" data-zoom="NRCP poster: Dissecting Structural Determinants of Biased Signaling in RXFP1"><svg class="ic"><use href="#i-doc"/></svg>View poster</a></div>
       </div>
       <div class="card">
         <span class="when todo">Year · Location</span>
@@ -375,8 +378,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:baseline;p
       <li><svg class="ic"><use href="#i-medal"/></svg><span class="yr">2025</span><span><b>Best Poster Award</b>, Harvard Chem 10</span></li>
       <li><svg class="ic"><use href="#i-medal"/></svg><span class="yr">2025</span><span><b>Valedictorian</b>, Beverly Hills High School</span></li>
       <li><svg class="ic"><use href="#i-medal"/></svg><span class="yr">2025</span><span><b>National Merit Scholar</b></span></li>
-      <li><svg class="ic"><use href="#i-skate"/></svg><span class="yr todo">Year</span><span><b>Double Gold Medalist</b>, U.S. Figure Skating</span></li>
-      <li><svg class="ic"><use href="#i-fhole"/></svg><span class="yr todo">Year</span><span><b>Concertmaster</b>, All-State String Orchestra</span></li>
+      <li><svg class="ic"><use href="#i-skate"/></svg><span class="yr">2024</span><span><b>Double Gold Medalist</b>, U.S. Figure Skating</span></li>
+      <li><svg class="ic"><use href="#i-fhole"/></svg><span class="yr">2023</span><span><b>Concertmistress</b>, All-State String Orchestra</span></li>
     </ul>
   </div>
 </section>
@@ -413,7 +416,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:baseline;p
         <div class="out">
           <a class="chip" href="https://doi.org/10.1038/s41564-025-02161-x"><svg class="ic"><use href="#i-ext"/></svg>Nature Microbiology paper</a>
           <a class="chip todo" href="#research"><svg class="ic"><use href="#i-cube"/></svg>EMDB / PDB entries</a>
-          <a class="chip todo" href="#research"><svg class="ic"><use href="#i-ext"/></svg>Lab website</a>
+          <a class="chip" href="https://medicine.yale.edu/lab/jun-liu/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ext"/></svg>Liu lab at Yale</a>
         </div>
       </div>
     </div>
@@ -430,11 +433,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:baseline;p
         </ul>
         <figure class="fig inline">
           <div class="fig-scroll"><canvas data-scene="gpcr" data-w="900" data-h="440" role="img" aria-label="Cartoon of RXFP1 in a membrane: an ectodomain made of a leucine-rich repeat horseshoe and an LDLa module on a flexible linker sits above a seven-helix core. Relaxin-2 binds the horseshoe, the LDLa module swings down onto ECL2 and the hinge, TM6 opens, and a G protein couples while beta-arrestin barely arrives"></canvas></div>
-          <figcaption><p>How relaxin-2 turns RXFP1 on. The hormone binds the leucine-rich repeat horseshoe; the ectodomain reorganizes so the LDLa module and linker helix press on ECL2 and the hinge, TM6 swings out, and the core couples a G protein. Both arms are available to the receptor, but signaling is heavily biased: cAMP goes up while β-arrestin recruitment stays near baseline. Schematic, not data.</p></figcaption>
+          <figcaption><p>How relaxin-2 turns RXFP1 on. The hormone binds the leucine-rich repeat horseshoe; the ectodomain reorganizes so the LDLa module and linker helix press on ECL2 and the hinge, TM6 swings out, and the core couples a G protein. Both arms are available to the receptor, but signaling is heavily biased: cAMP goes up while β-arrestin recruitment stays near baseline. Schematic, after Figure 1 of the NRCP poster.</p></figcaption>
+        </figure>
+        <figure class="fig inline">
+          <a class="figlink" href="rxfp1-dms.jpg" data-zoom="Deep mutational scanning of RXFP1: mutagenesis, Golden Gate cloning, transformation and DNA purification, transfection and selection, flow cytometry sorting, sequencing and classification"><img class="figimg" src="rxfp1-dms.jpg" alt="Six-step deep mutational scanning workflow for RXFP1: mutagenesis of 756 amino acids into 19,708 designed variants, Golden Gate cloning, transformation and plasmid purification, transfection and selection, FACS sorting by receptor activation, and next-generation sequencing producing per-variant fitness scores"></a>
+          <figcaption><p>The deep mutational scan itself, from my NRCP poster: every missense, insertion, and deletion variant across all 756 residues is built, sorted by receptor activation, and sequenced to give each variant a fitness score. Click to enlarge.</p></figcaption>
         </figure>
         <div class="tags"><span class="tag">CHARMM-GUI</span><span class="tag">Deep mutational scanning</span><span class="tag">GPCR signaling</span><span class="tag">Cell assays</span></div>
         <div class="out">
-          <a class="chip todo" href="#research"><svg class="ic"><use href="#i-ext"/></svg>Lab website</a>
+          <a class="chip" href="https://kruse.hms.harvard.edu/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ext"/></svg>Kruse lab at HMS</a>
+          <a class="chip" href="nrcp-poster.jpg" data-zoom="NRCP poster: Dissecting Structural Determinants of Biased Signaling in RXFP1"><svg class="ic"><use href="#i-doc"/></svg>NRCP poster</a>
         </div>
       </div>
     </div>
@@ -456,7 +464,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:baseline;p
         <div class="out">
           <a class="chip" href="https://github.com/ChemBioHTP/EnzyHTP"><svg class="ic"><use href="#i-code"/></svg>EnzyHTP on GitHub</a>
           <a class="chip todo" href="#research"><svg class="ic"><use href="#i-code"/></svg>Your pull request</a>
-          <a class="chip todo" href="#research"><svg class="ic"><use href="#i-doc"/></svg>Chem 10 poster PDF</a>
+          <a class="chip" href="chem10-presentation.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-doc"/></svg>Chem 10 presentation (PDF)</a>
         </div>
       </div>
     </div>
@@ -497,7 +505,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:baseline;p
           <li>Delivered a phased 12-month roadmap of priority BI features, AI-driven use cases, governance guardrails, and success KPIs</li>
         </ul>
         <div class="tags"><span class="tag">Strategy</span><span class="tag">Stakeholder research</span><span class="tag">Roadmapping</span></div>
-        <div class="out"><a class="chip todo" href="#industry"><svg class="ic"><use href="#i-ext"/></svg>HUCG website</a></div>
+        <div class="out"><a class="chip" href="https://www.harvardconsulting.org/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ext"/></svg>HUCG website</a></div>
       </div>
     </div>
   </div>
@@ -508,23 +516,23 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:baseline;p
   <div class="banner deep"><canvas class="bg" data-scene="strings" data-fluid data-col="red" aria-hidden="true"></canvas><div class="wrap">
     <span class="eyebrow"><svg class="ic"><use href="#i-fhole"/></svg>Violin</span>
     <h1 class="page-h">Solo, chamber, and orchestra</h1>
-    <p class="page-sub">Recordings, ensembles, and certifications. <span class="todo">Teachers and current repertoire.</span></p>
+    <p class="page-sub">Recordings, ensembles, and certifications. Studied with Ambroise Aubrun and Henry Gronnier.</p>
   </div></div>
   <div class="wrap">
     <h2 class="sub-h" style="margin-top:0"><svg class="ic"><use href="#i-play"/></svg>Recordings</h2>
     <div class="media">
-      <div class="clip"><a class="thumb has-thumb" target="_blank" rel="noopener" style="background-image:url(https://img.youtube.com/vi/cMZ0qL2qQhY/hqdefault.jpg)" href="https://youtu.be/cMZ0qL2qQhY" aria-label="Play Bach, Violin Sonata No. 2 in A minor, Grave"><span><svg class="ic"><use href="#i-play"/></svg></span></a><div class="body"><span class="when">Johann Sebastian Bach</span><h3>Violin Sonata No. 2 in A minor, BWV 1003</h3><p>Grave</p></div></div>
-      <div class="clip"><a class="thumb has-thumb" target="_blank" rel="noopener" style="background-image:url(https://img.youtube.com/vi/BPKbVKM29ac/hqdefault.jpg)" href="https://youtu.be/BPKbVKM29ac" aria-label="Play Bach, Violin Sonata No. 2 in A minor, Allegro"><span><svg class="ic"><use href="#i-play"/></svg></span></a><div class="body"><span class="when">Johann Sebastian Bach</span><h3>Violin Sonata No. 2 in A minor, BWV 1003</h3><p>Allegro</p></div></div>
-      <div class="clip"><a class="thumb has-thumb" target="_blank" rel="noopener" style="background-image:url(https://img.youtube.com/vi/mzotU_YzW-E/hqdefault.jpg)" href="https://youtu.be/mzotU_YzW-E" aria-label="Play Mozart, Violin Concerto No. 4 in D major, first movement"><span><svg class="ic"><use href="#i-play"/></svg></span></a><div class="body"><span class="when">Wolfgang Amadeus Mozart</span><h3>Violin Concerto No. 4 in D major</h3><p>First movement</p></div></div>
-      <div class="clip"><a class="thumb has-thumb" target="_blank" rel="noopener" style="background-image:url(https://img.youtube.com/vi/Dt9FIuZZT2A/hqdefault.jpg)" href="https://youtu.be/Dt9FIuZZT2A" aria-label="Play Mendelssohn, Violin Concerto in E minor"><span><svg class="ic"><use href="#i-play"/></svg></span></a><div class="body"><span class="when">Felix Mendelssohn</span><h3>Violin Concerto in E minor</h3></div></div>
-      <div class="clip"><a class="thumb has-thumb" target="_blank" rel="noopener" style="background-image:url(https://img.youtube.com/vi/X6YzV0QB7Tg/hqdefault.jpg)" href="https://youtu.be/X6YzV0QB7Tg" aria-label="Play Paganini, Caprice No. 20"><span><svg class="ic"><use href="#i-play"/></svg></span></a><div class="body"><span class="when">Niccolò Paganini</span><h3>Caprice No. 20</h3></div></div>
-      <div class="clip"><a class="thumb has-thumb" target="_blank" rel="noopener" style="background-image:url(https://img.youtube.com/vi/-36Rm1JbFMw/hqdefault.jpg)" href="https://youtu.be/-36Rm1JbFMw" aria-label="Play Florence Price, Deserted Garden"><span><svg class="ic"><use href="#i-play"/></svg></span></a><div class="body"><span class="when">Florence Price</span><h3>Deserted Garden</h3></div></div>
+      <div class="clip"><a class="thumb has-thumb" href="https://youtu.be/cMZ0qL2qQhY" target="_blank" rel="noopener" style="background-image:url(https://img.youtube.com/vi/cMZ0qL2qQhY/hqdefault.jpg)" aria-label="Play Bach, Violin Sonata No. 2 in A minor, Grave"><span><svg class="ic"><use href="#i-play"/></svg></span></a><div class="body"><span class="when">Johann Sebastian Bach</span><h3>Violin Sonata No. 2 in A minor, BWV 1003</h3><p>Grave</p></div></div>
+      <div class="clip"><a class="thumb has-thumb" href="https://youtu.be/BPKbVKM29ac" target="_blank" rel="noopener" style="background-image:url(https://img.youtube.com/vi/BPKbVKM29ac/hqdefault.jpg)" aria-label="Play Bach, Violin Sonata No. 2 in A minor, Allegro"><span><svg class="ic"><use href="#i-play"/></svg></span></a><div class="body"><span class="when">Johann Sebastian Bach</span><h3>Violin Sonata No. 2 in A minor, BWV 1003</h3><p>Allegro</p></div></div>
+      <div class="clip"><a class="thumb has-thumb" href="https://youtu.be/mzotU_YzW-E" target="_blank" rel="noopener" style="background-image:url(https://img.youtube.com/vi/mzotU_YzW-E/hqdefault.jpg)" aria-label="Play Mozart, Violin Concerto No. 4 in D major, first movement"><span><svg class="ic"><use href="#i-play"/></svg></span></a><div class="body"><span class="when">Wolfgang Amadeus Mozart</span><h3>Violin Concerto No. 4 in D major</h3><p>First movement</p></div></div>
+      <div class="clip"><a class="thumb has-thumb" href="https://youtu.be/Dt9FIuZZT2A" target="_blank" rel="noopener" style="background-image:url(https://img.youtube.com/vi/Dt9FIuZZT2A/hqdefault.jpg)" aria-label="Play Mendelssohn, Violin Concerto in E minor"><span><svg class="ic"><use href="#i-play"/></svg></span></a><div class="body"><span class="when">Felix Mendelssohn</span><h3>Violin Concerto in E minor</h3></div></div>
+      <div class="clip"><a class="thumb has-thumb" href="https://youtu.be/X6YzV0QB7Tg" target="_blank" rel="noopener" style="background-image:url(https://img.youtube.com/vi/X6YzV0QB7Tg/hqdefault.jpg)" aria-label="Play Paganini, Caprice No. 20"><span><svg class="ic"><use href="#i-play"/></svg></span></a><div class="body"><span class="when">Niccolò Paganini</span><h3>Caprice No. 20</h3></div></div>
+      <div class="clip"><a class="thumb has-thumb" href="https://youtu.be/-36Rm1JbFMw" target="_blank" rel="noopener" style="background-image:url(https://img.youtube.com/vi/-36Rm1JbFMw/hqdefault.jpg)" aria-label="Play Florence Price, Deserted Garden"><span><svg class="ic"><use href="#i-play"/></svg></span></a><div class="body"><span class="when">Florence Price</span><h3>Deserted Garden</h3></div></div>
     </div>
     <h2 class="sub-h"><svg class="ic"><use href="#i-fhole"/></svg>Ensembles &amp; leadership</h2>
     <ul class="honors">
       <li><svg class="ic"><use href="#i-medal"/></svg><span class="yr">2023</span><span><b>Concertmistress</b>, All-State String Orchestra — chosen from 24 first violins and more than 500 applicants statewide, for the performance at Bing Concert Hall, Stanford University</span></li>
       <li><svg class="ic"><use href="#i-medal"/></svg><span class="yr">2023</span><span><b>Concertmistress</b>, Los Angeles Youth Philharmonic Orchestra — of 24 selected first violins, at Walt Disney Concert Hall</span></li>
-      <li><svg class="ic"><use href="#i-fhole"/></svg><span class="yr todo">Year</span><span><b>Harvard Bach Society Orchestra</b> <span class="todo">— section and seat</span></span></li>
+      <li><svg class="ic"><use href="#i-fhole"/></svg><span class="yr"></span><span><b>Harvard Bach Society Orchestra</b></span></li>
     </ul>
 
     <h2 class="sub-h"><svg class="ic"><use href="#i-medal"/></svg>Competitions &amp; awards</h2>
@@ -561,9 +569,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:baseline;p
   <div class="wrap">
     <h2 class="sub-h" style="margin-top:0"><svg class="ic"><use href="#i-play"/></svg>Programs</h2>
     <div class="media">
-      <div class="clip"><a class="thumb has-thumb" target="_blank" rel="noopener" style="background-image:url(https://img.youtube.com/vi/HLyO0yE0NIg/hqdefault.jpg)" href="https://youtu.be/HLyO0yE0NIg" aria-label="Play the 2023 Nations' Cup ice theater free skate"><span><svg class="ic"><use href="#i-play"/></svg></span></a><div class="body"><span class="when">2023 · Nations' Cup</span><h3>Ice theater — free skate</h3><p>Los Angeles Ice Theater, novice — fourth</p></div></div>
-      <div class="clip"><a class="thumb has-thumb" target="_blank" rel="noopener" style="background-image:url(https://img.youtube.com/vi/RrXOkxt3XGs/hqdefault.jpg)" href="https://youtu.be/RrXOkxt3XGs" aria-label="Play the 2023 Nations' Cup ice theater choreographic exercise"><span><svg class="ic"><use href="#i-play"/></svg></span></a><div class="body"><span class="when">2023 · Nations' Cup</span><h3>Ice theater — choreographic exercise</h3><p>Los Angeles Ice Theater, novice — fourth</p></div></div>
-      <div class="clip"><a class="thumb has-thumb" target="_blank" rel="noopener" style="background-image:url(https://img.youtube.com/vi/STsDUy8DYWA/hqdefault.jpg)" href="https://youtu.be/STsDUy8DYWA" aria-label="Play the Gold solo dance test, Westminster Waltz"><span><svg class="ic"><use href="#i-play"/></svg></span></a><div class="body"><span class="when">2024 · Solo dance test</span><h3>Gold — Westminster Waltz</h3><p>Follow</p></div></div>
+      <div class="clip"><a class="thumb has-thumb" href="https://youtu.be/HLyO0yE0NIg" target="_blank" rel="noopener" style="background-image:url(https://img.youtube.com/vi/HLyO0yE0NIg/hqdefault.jpg)" aria-label="Play the 2023 Nations' Cup ice theater free skate"><span><svg class="ic"><use href="#i-play"/></svg></span></a><div class="body"><span class="when">2023 · Nations' Cup</span><h3>Ice theater — free skate</h3><p>Los Angeles Ice Theater, novice — fourth</p></div></div>
+      <div class="clip"><a class="thumb has-thumb" href="https://youtu.be/RrXOkxt3XGs" target="_blank" rel="noopener" style="background-image:url(https://img.youtube.com/vi/RrXOkxt3XGs/hqdefault.jpg)" aria-label="Play the 2023 Nations' Cup ice theater choreographic exercise"><span><svg class="ic"><use href="#i-play"/></svg></span></a><div class="body"><span class="when">2023 · Nations' Cup</span><h3>Ice theater — choreographic exercise</h3><p>Los Angeles Ice Theater, novice — fourth</p></div></div>
+      <div class="clip"><a class="thumb has-thumb" href="https://youtu.be/STsDUy8DYWA" target="_blank" rel="noopener" style="background-image:url(https://img.youtube.com/vi/STsDUy8DYWA/hqdefault.jpg)" aria-label="Play the Gold solo dance test, Westminster Waltz"><span><svg class="ic"><use href="#i-play"/></svg></span></a><div class="body"><span class="when">2024 · Solo dance test</span><h3>Gold — Westminster Waltz</h3><p>Follow</p></div></div>
     </div>
     <h2 class="sub-h"><svg class="ic"><use href="#i-medal"/></svg>Medals &amp; results</h2>
     <p class="grp">Ice theater, with Los Angeles Ice Theater</p>
@@ -598,10 +606,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:baseline;p
   </div></div>
   <div class="wrap">
     <div class="grid2">
-      <div class="card"><span class="when"><svg class="ic"><use href="#i-mail"/></svg>Email</span><h3 class="todo">your-public-address@example.com</h3><p>Shown as text so visitors can copy it.</p></div>
-      <div class="card"><span class="when"><svg class="ic"><use href="#i-ext"/></svg>LinkedIn</span><h3 class="todo">linkedin.com/in/…</h3><p>Professional background and recommendations.</p></div>
+      <div class="card"><span class="when"><svg class="ic"><use href="#i-mail"/></svg>Email</span><h3><a href="mailto:sarah_zhang@college.harvard.edu">sarah_zhang@college.harvard.edu</a></h3><p>Shown as text so visitors can copy it.</p></div>
+      <div class="card"><span class="when"><svg class="ic"><use href="#i-ext"/></svg>LinkedIn</span><h3><a href="https://www.linkedin.com/in/sarah-zhang-5678a236b/" target="_blank" rel="noopener">linkedin.com/in/sarah-zhang</a></h3><p>Professional background and recommendations.</p></div>
       <div class="card"><span class="when"><svg class="ic"><use href="#i-book"/></svg>ORCID</span><h3><a href="https://orcid.org/0009-0001-2155-0912" target="_blank" rel="noopener">0009-0001-2155-0912</a></h3><p>Publication record. <span class="todo">Google Scholar.</span></p></div>
-      <div class="card"><span class="when"><svg class="ic"><use href="#i-code"/></svg>Code</span><h3 class="todo">github.com/…</h3><p>EnzyHTP contributions and analysis code.</p></div>
+      <div class="card"><span class="when"><svg class="ic"><use href="#i-code"/></svg>Code</span><h3><a href="https://github.com/sarahwz2424" target="_blank" rel="noopener">github.com/sarahwz2424</a></h3><p>EnzyHTP contributions and analysis code.</p></div>
     </div>
   </div>
 </section>
