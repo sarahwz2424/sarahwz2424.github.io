@@ -9,11 +9,13 @@
 <title>Sarah Zhang</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400&display=swap">
 
 <style>
 /* Layout: one page per subject, switched from the top bar. Each page opens with a
-   labelled, moving figure of the thing itself, then records: meta rail left, content right. */
+   labelled, moving figure of the thing itself, then records: meta rail left, content right.
+   Spacing sits on a 4px grid. Radii: tags 4, controls 8, cards and figures 12.
+   One accent (blue) in the chrome; gold, teal and red belong to the figures. */
 :root{
   --bg:#0c1c30;
   --surface:#12273f;
@@ -21,17 +23,18 @@
   --line:#27425f;
   --ink:#f1e8d4;
   --ink-2:#b4c0cc;
-  --ink-3:#7c8ea2;
+  --ink-3:#8b9cb0;
   --blue:#6f9fd8;
   --gold:#cfa868;
-  --red:#c0605a;
+  --red:#cf756e;
   --sky:#a3c6dc;
   --teal:#5a9aa3;
   --accent:var(--blue);
   --font-display:"Spectral",Georgia,"Times New Roman",serif;
   --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --maxw:64rem;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --maxw:1024px;
   color-scheme:dark;
 }
 :root[data-theme="light"]{
@@ -41,198 +44,204 @@
   --line:#bfd0e1;
   --ink:#13293f;
   --ink-2:#40546a;
-  --ink-3:#62748a;
+  --ink-3:#566a80;
   --blue:#2a5c9a;
-  --gold:#9a7226;
+  --gold:#8a6520;
   --red:#a03a35;
-  --sky:#4a86a6;
+  --sky:#37708d;
   --teal:#2f6f79;
   color-scheme:light;
 }
 
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.5;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;min-height:100dvh;display:flex;flex-direction:column}
+main{flex:1 0 auto}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--bg)}
 .wrap{max-width:var(--maxw);margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 a{color:var(--accent)}
-a:focus-visible,button:focus-visible,canvas:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
-h1,h2,h3{font-family:var(--font-display);font-weight:600;text-wrap:balance;margin:0;line-height:1.2}
-.ic{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+a:focus-visible,button:focus-visible,canvas:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+h1,h2,h3{font-family:var(--font-display);font-weight:500;text-wrap:balance;margin:0;line-height:1.2}
+.ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 /* ── top bar ── */
 .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:15;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.bar .wrap{display:flex;align-items:center;gap:1.2rem;padding-block:.6rem}
-.mark{font-family:var(--font-display);font-size:1.05rem;font-weight:600;text-decoration:none;color:var(--ink);white-space:nowrap}
-.mark span{color:var(--blue)}
-.nav{display:flex;gap:.25rem;overflow-x:auto;scrollbar-width:none;margin-left:auto;min-width:0}
+.bar .wrap{display:flex;align-items:center;gap:20px;padding-block:12px}
+.mark{display:inline-flex;align-items:center;height:32px;font-family:var(--font-display);font-size:18px;line-height:1;font-weight:500;text-decoration:none;color:var(--ink);white-space:nowrap}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto;min-width:0}
 .nav::-webkit-scrollbar{display:none}
-.nav a{display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;color:var(--ink-2);text-decoration:none;white-space:nowrap;padding:.38rem .62rem;border-radius:999px;border:1px solid transparent}
-.nav a .ic{transition:transform .25s ease}
-.nav a:hover{color:var(--ink)}
-.nav a:hover .ic{transform:translateY(-1.5px)}
+.nav a{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;font-size:14px;color:var(--ink-2);text-decoration:none;white-space:nowrap;border-radius:8px;border:1px solid transparent;transition:color .16s var(--ease),background-color .16s var(--ease),border-color .16s var(--ease)}
+.nav a .ic{color:var(--ink-3)}
+.nav a:hover{color:var(--ink);background:var(--surface)}
 .nav a.on{color:var(--ink);background:var(--surface-2);border-color:var(--line)}
-.nav a.on .ic{color:var(--blue)}
-.theme{flex:none;background:none;border:1px solid var(--line);color:var(--ink-2);border-radius:999px;width:30px;height:30px;cursor:pointer;font-size:.85rem;line-height:1}
+.nav a.on .ic{color:var(--accent)}
+.theme{flex:none;display:grid;place-items:center;width:32px;height:32px;padding:0;background:none;border:1px solid var(--line);color:var(--ink-2);border-radius:8px;cursor:pointer;transition:color .16s var(--ease),border-color .16s var(--ease)}
 .theme:hover{color:var(--ink);border-color:var(--ink-3)}
 
 /* ── pages ── */
-.view{display:none;padding-block:0 4rem}
-/* page header: a quiet moving layer sits behind the title and fades out below it */
-.banner{position:relative;overflow:hidden;padding-block:4.8rem 3.4rem;margin-bottom:.4rem}
-.banner.tall{padding-block:4.6rem 3.2rem}
-.banner.deep{padding-block:6.5rem 5.2rem}
-@media (max-width:700px){.banner,.banner.tall{padding-block:3rem 2.6rem}.banner.deep{padding-block:4.5rem 4rem}}
+.view{display:none;padding-block:0 64px}
+/* page header: a moving layer sits behind the title and fades out below it */
+.banner{position:relative;overflow:hidden;padding-block:96px 64px;margin-bottom:8px}
+.banner.tall{padding-block:96px 56px}
+@media (max-width:700px){.banner,.banner.tall{padding-block:56px 48px}}
 .banner>.wrap{position:relative;z-index:1}
 .bg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
 .banner .page-sub{margin-bottom:0}
 .view.on{display:block}
-.view[data-accent="sky"]{--accent:var(--sky)}
-.view[data-accent="teal"]{--accent:var(--teal)}
-.view[data-accent="red"]{--accent:var(--red)}
-.eyebrow{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:.5rem;margin-bottom:.8rem}
-.page-h{font-size:clamp(2rem,5vw,2.9rem);letter-spacing:-.015em;margin-bottom:.5rem}
-.page-sub{color:var(--ink-2);max-width:60ch;margin:0 0 2rem;font-size:1.05rem}
-.sub-h{font-size:1.3rem;margin:2.8rem 0 1rem;display:flex;align-items:center;gap:.55rem}
-.sub-h .ic{color:var(--accent)}
-.prose p{max-width:62ch;color:var(--ink-2);margin:0 0 1rem}
+.eyebrow{display:block;font-family:var(--font-mono);font-size:12px;line-height:16px;letter-spacing:.01em;color:var(--ink-3);margin-bottom:12px}
+.page-h{font-size:clamp(32px,5vw,44px);line-height:1.15;letter-spacing:-.01em;margin-bottom:8px}
+.page-sub{color:var(--ink-2);max-width:60ch;text-wrap:balance;margin:0 0 32px;font-size:18px;line-height:28px}
+.sub-h{font-size:20px;margin:48px 0 16px}
+.prose p{max-width:62ch;color:var(--ink-2);margin:0 0 16px}
 .prose p strong{color:var(--ink);font-weight:500}
 
 /* ── about hero ── */
-.hero h1{font-size:clamp(2.7rem,8vw,4.6rem);letter-spacing:-.02em;margin-bottom:.6rem}
-.tagline{font-size:clamp(1.05rem,2.4vw,1.3rem);color:var(--ink-2);max-width:40ch;font-family:var(--font-display);margin:0}
-.where{margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:.5rem 1rem;font-family:var(--font-mono);font-size:.73rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
-.where span{display:inline-flex;align-items:center;gap:.45rem}
-.where span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--blue)}
-.where span:nth-child(2)::before{background:var(--teal)}
-.where span:nth-child(3)::before{background:var(--red)}
-.links{margin-top:1.8rem;display:flex;flex-wrap:wrap;gap:.6rem}
-.btn{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;font-size:.86rem;font-weight:500;padding:.55rem 1rem;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-family:inherit}
-.btn:hover{border-color:var(--accent);color:var(--accent)}
+.hero h1{font-size:clamp(44px,8vw,72px);line-height:1.05;letter-spacing:-.02em;margin-bottom:12px}
+.tagline{font-size:clamp(17px,2.4vw,20px);line-height:1.5;color:var(--ink-2);max-width:56ch;text-wrap:balance;font-family:var(--font-display);margin:0}
+.where{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px 16px;font-family:var(--font-mono);font-size:12px;line-height:16px;letter-spacing:.01em;color:var(--ink-3)}
+.where span{display:inline-flex;align-items:center;gap:8px}
+.where span::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--ink-3)}
+.links{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;text-decoration:none;font-size:14px;font-weight:500;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-family:inherit;transition:color .16s var(--ease),background-color .16s var(--ease),border-color .16s var(--ease),transform .16s var(--ease)}
+.btn .ic{color:var(--ink-3)}
+.btn:hover{background:var(--surface-2);border-color:var(--ink-3)}
+.btn:active{transform:scale(.98)}
 .btn.primary{background:var(--blue);border-color:var(--blue);color:var(--bg)}
-.btn.primary:hover{opacity:.88;color:var(--bg)}
-.about-grid{display:grid;grid-template-columns:1fr 15rem;gap:2.5rem;align-items:start;margin-top:.6rem}
-.portrait{aspect-ratio:4/5;max-width:100%;border:1px dashed var(--ink-3);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;color:var(--ink-3);font-family:var(--font-mono);font-size:.72rem;background:var(--surface)}
-.portrait .ic{width:2.2rem;height:2.2rem;stroke-width:1.2}
-.photo{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:var(--surface)}
+.btn.primary .ic{color:inherit}
+.btn.primary:hover{background:color-mix(in srgb,var(--blue) 86%,var(--ink));border-color:transparent}
+.quiet{font-size:14px;color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;padding-block:12px;transition:color .16s var(--ease),text-decoration-color .16s var(--ease)}
+.quiet:hover{color:var(--ink);text-decoration-color:var(--ink-3)}
+.about-grid{display:grid;grid-template-columns:1fr 240px;gap:40px;align-items:start;margin-top:8px}
+.photo{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
+/* about: the photo runs the full height of the bio beside it */
+.about-grid.fit{align-items:stretch;grid-template-columns:1fr 296px}
+.about-grid.fit .prose p:last-child{margin-bottom:0}
+.photo-fit{position:relative;min-height:300px}
+.photo-fit .photo{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+/* contact: the cards stretch so their last row ends level with the photo */
+.about-grid.even{align-items:stretch}
+.about-grid.even .grid2{grid-auto-rows:1fr}
+.about-grid.even .photo{align-self:start}
 .fig a.figlink{display:block;background:#fff;cursor:zoom-in}
 .fig img.figimg{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
-.grp{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin:1.5rem 0 .3rem;font-weight:500}
-.grp:first-of-type{margin-top:.8rem}
+.grp{font-family:var(--font-mono);font-size:12px;line-height:16px;letter-spacing:.01em;color:var(--ink-3);margin:24px 0 4px}
+.grp:first-of-type{margin-top:12px}
 /* full-screen viewer for a poster image: click the image to switch between fit and full size */
-.zoom{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto;padding:4rem 16px 2rem}
+.zoom{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto;padding:64px 16px 32px}
 .zoom[hidden]{display:none}
-.zoom img{display:block;margin:0 auto;width:100%;max-width:1200px;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:zoom-in}
+.zoom img{display:block;margin:0 auto;width:100%;max-width:1200px;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:zoom-in}
 .zoom.big img{width:2400px;max-width:none;cursor:zoom-out}
-.zoom .btn{position:fixed;top:14px;right:16px;font:inherit;font-size:.85rem;cursor:pointer;background:var(--surface)}
+.zoom .btn{position:fixed;top:12px;right:16px;height:36px}
 
-.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.9rem}
-.door{display:flex;flex-direction:column;gap:.35rem;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1.1rem 1.2rem;min-width:0;transition:border-color .2s ease,transform .2s ease}
-.door:hover{border-color:var(--dc);transform:translateY(-2px)}
-.door .ic{width:1.6rem;height:1.6rem;color:var(--dc);margin-bottom:.3rem}
-.door b{font-family:var(--font-display);font-size:1.08rem;font-weight:600}
-.door span{font-size:.87rem;color:var(--ink-2)}
-.door:hover .ic{stroke-dasharray:1;animation:draw .8s ease both}
-@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.door{display:grid;grid-template-columns:16px 1fr;align-items:center;align-content:start;gap:4px 8px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px;min-width:0;transition:background-color .16s var(--ease),border-color .16s var(--ease)}
+.door:hover{background:var(--surface-2);border-color:var(--ink-3)}
+.door .ic{color:var(--ink-3);transition:color .16s var(--ease)}
+.door:hover .ic{color:var(--accent)}
+.door b{font-family:var(--font-display);font-size:18px;font-weight:500}
+.door span{grid-column:1/-1;font-size:14px;line-height:20px;color:var(--ink-2)}
 
 /* ── figures ── */
-.fig{margin:0 0 2.4rem;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.fig{margin:0 0 40px;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .fig-scroll{overflow-x:auto}
-.fig canvas{display:block;width:100%;height:auto;min-width:600px}
-.fig figcaption{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:flex-start;justify-content:space-between;padding:1rem 1.3rem 1.2rem;border-top:1px solid var(--line)}
-.fig figcaption p{margin:0;max-width:60ch;font-size:.93rem;color:var(--ink-2);flex:1 1 20rem;min-width:0}
-.fig-ctl{display:flex;gap:.5rem;flex-wrap:wrap}
-.ctl{font-family:var(--font-body);font-size:.8rem;font-weight:500;color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:.4rem .9rem;cursor:pointer;white-space:nowrap}
-.ctl:hover{border-color:var(--accent);color:var(--accent)}
-.fig.inline{margin:1.1rem 0 0}
-.fig.inline figcaption{padding:.8rem 1rem .9rem}
-.fig.inline figcaption p{font-size:.86rem}
+.fig canvas{display:block;width:100%;height:auto;min-width:720px}
+.fig figcaption{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-start;justify-content:space-between;padding:16px 20px 20px;border-top:1px solid var(--line)}
+.fig figcaption p{margin:0;max-width:60ch;font-size:14px;line-height:24px;color:var(--ink-2);flex:1 1 320px;min-width:0}
+.fig-ctl{display:flex;gap:8px;flex-wrap:wrap}
+.ctl{font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--ink);background:none;border:1px solid var(--line);border-radius:8px;height:32px;padding:0 12px;cursor:pointer;white-space:nowrap;transition:background-color .16s var(--ease),border-color .16s var(--ease),transform .16s var(--ease)}
+.ctl:hover{background:var(--surface-2);border-color:var(--ink-3)}
+.ctl:active{transform:scale(.98)}
+.rng{display:inline-flex;align-items:center;gap:8px;height:32px;font-size:13px;font-weight:500;color:var(--ink-2);white-space:nowrap}
+.rng input{width:112px;margin:0;accent-color:var(--accent);cursor:pointer}
+.fig canvas[data-click]{cursor:pointer}
+.fig.inline{margin:16px 0 0}
+.fig.inline figcaption{padding:12px 16px 16px}
 
 /* ── records ── */
-.record{display:grid;grid-template-columns:11rem 1fr;gap:1.5rem;padding-block:1.8rem;border-top:1px solid var(--line)}
+.record{display:grid;grid-template-columns:176px 1fr;gap:24px;padding-block:32px;border-top:1px solid var(--line)}
 .record>div{min-width:0}
-.rail{font-family:var(--font-mono);font-size:.74rem;line-height:1.55;color:var(--ink-3)}
+.rail{font-family:var(--font-mono);font-size:12px;line-height:20px;color:var(--ink-3)}
 .rail .org{display:block;color:var(--ink-2)}
-.record h3{font-size:1.15rem;margin-bottom:.15rem}
-.role{color:var(--accent);font-size:.9rem;font-weight:500;margin-bottom:.7rem}
-.record ul{margin:.6rem 0 0;padding-left:1.1rem;color:var(--ink-2);display:flex;flex-direction:column;gap:.45rem}
-.record li{font-size:.94rem}
+.rail canvas{display:block;width:160px;height:80px;margin-top:16px}
+.record h3{font-size:18px;margin-bottom:4px}
+.role{color:var(--ink);font-size:14px;line-height:20px;font-weight:500;margin-bottom:12px}
+.record ul{margin:8px 0 0;padding-left:20px;color:var(--ink-2);display:flex;flex-direction:column;gap:8px}
+.record li{font-size:15px;line-height:24px}
 .record li::marker{color:var(--ink-3)}
-.tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.9rem}
-.tag{font-family:var(--font-mono);font-size:.68rem;padding:.2rem .5rem;border-radius:3px;background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line)}
-.out{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
-.chip{display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;font-weight:500;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:.32rem .8rem;background:var(--surface)}
-.chip .ic{color:var(--accent)}
-.chip:hover{border-color:var(--accent)}
-.chip.todo{border-style:dashed;color:var(--ink-3);font-style:normal}
-.chip.todo .ic{color:var(--ink-3)}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:16px}
+.grp+.tags{margin-top:4px}
+.tag{font-family:var(--font-mono);font-size:12px;line-height:16px;padding:2px 8px;border-radius:4px;background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line)}
+.out{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;font-size:13px;font-weight:500;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:8px;background:var(--surface);transition:background-color .16s var(--ease),border-color .16s var(--ease)}
+.chip .ic{color:var(--ink-3)}
+.chip:hover{background:var(--surface-2);border-color:var(--ink-3)}
 
-.pub{display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1.2rem 1.3rem}
-.pub canvas{width:92px;height:92px;display:block}
-.pub.solo{grid-template-columns:1fr}
-.pub+.pub{margin-top:.8rem}
-.pub .cite{font-family:var(--font-display);font-size:1.02rem;line-height:1.5;margin:0 0 .6rem}
+.pub{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.pub canvas{width:96px;height:96px;display:block}
+.pub+.pub{margin-top:12px}
+.pub .cite{font-family:var(--font-display);font-size:16px;line-height:24px;margin:0 0 8px}
+.pub .cite b{font-weight:600}
 .pub .cite em{color:var(--ink-2)}
-.pub .meta{font-family:var(--font-mono);font-size:.72rem;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:.4rem .9rem;align-items:center}
-.flag{background:color-mix(in srgb,var(--red) 18%,transparent);color:var(--red);padding:.15rem .5rem;border-radius:3px;font-weight:500}
+.pub .meta{font-family:var(--font-mono);font-size:12px;line-height:20px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+.flag{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--ink);padding:0 8px;border-radius:4px}
 
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1.1rem 1.2rem;min-width:0}
-.card h3{font-size:1rem;margin-bottom:.3rem;overflow-wrap:anywhere}
-.card p{margin:0;font-size:.9rem;color:var(--ink-2)}
-.card .when{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);display:flex;align-items:center;gap:.4rem;margin-bottom:.5rem}
-.card .when .ic{color:var(--accent)}
-.card h3 a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,272px),1fr));gap:16px}
+.grid2.pair{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
+.card h3{font-size:16px;margin-bottom:4px;overflow-wrap:anywhere}
+.card p{margin:0;font-size:14px;line-height:20px;color:var(--ink-2)}
+.card .when{display:block;font-family:var(--font-mono);font-size:12px;line-height:16px;letter-spacing:.01em;color:var(--ink-3);margin-bottom:8px}
+.card h3 a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);transition:color .16s var(--ease),border-color .16s var(--ease)}
 .card h3 a:hover{color:var(--accent);border-bottom-color:var(--accent)}
 
 .honors{list-style:none;margin:0;padding:0}
-.honors li{display:grid;grid-template-columns:1.4rem 4rem 1fr;gap:.8rem;align-items:baseline;padding-block:.7rem;border-top:1px solid var(--line);font-size:.94rem;color:var(--ink-2)}
+.honors li{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:baseline;padding-block:12px;border-top:1px solid var(--line);font-size:15px;line-height:24px;color:var(--ink-2)}
 .honors li:first-child{border-top:none}
-.honors .ic{color:var(--accent);align-self:center}
-.honors .yr{font-family:var(--font-mono);font-size:.76rem;color:var(--ink-3)}
+.honors .yr{font-family:var(--font-mono);font-size:12px;color:var(--ink-3)}
 .honors b{color:var(--ink);font-weight:500}
+.honors a b{color:inherit}
 
-.media{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.1rem}
-.clip{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;min-width:0}
-.clip a.thumb{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;max-width:100%;background:var(--surface-2);border-bottom:1px solid var(--line);color:var(--accent);text-decoration:none}
-.clip a.thumb span{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;border:1.5px solid currentColor;transition:transform .2s ease}
-.clip a.thumb:hover span{transform:scale(1.1)}
-.clip a.thumb .ic{width:1.2rem;height:1.2rem;fill:currentColor;transform:translateX(1px)}
-.clip .body{padding:.85rem 1rem 1rem}
-.clip h3{font-size:.98rem;margin:.15rem 0 .2rem}
-.clip .when{font-family:var(--font-mono);font-size:.69rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
-.clip p{margin:.4rem 0 0;font-size:.87rem;color:var(--ink-2)}
+.media{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,288px),1fr));gap:16px}
+.clip{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}
+.clip a.thumb{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;max-width:100%;background:var(--surface-2);border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.clip a.thumb span{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;border:1.5px solid currentColor;transition:background-color .16s var(--ease)}
+.clip a.thumb .ic{fill:currentColor;transform:translateX(1px)}
+.clip .body{padding:12px 16px 16px}
+.clip h3{font-size:16px;margin:4px 0}
+.clip .when{font-family:var(--font-mono);font-size:12px;line-height:16px;letter-spacing:.01em;color:var(--ink-3)}
+.clip p{margin:4px 0 0;font-size:14px;line-height:20px;color:var(--ink-2)}
 
-.todo{border-bottom:1px dashed var(--ink-3);color:var(--ink-3);font-style:italic}
-details.course{margin-top:1.1rem}
-details.course summary{cursor:pointer;font-size:.9rem;color:var(--ink-2);font-weight:500}
-details.course summary:hover{color:var(--ink)}
 
-footer{border-top:1px solid var(--line);color:var(--ink-3);font-size:.84rem}
-footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:baseline;padding-block:1.6rem 2.6rem}
+footer{border-top:1px solid var(--line);color:var(--ink-3);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;padding-block:24px 40px}
 
 @media (max-width:700px){
-  .record{grid-template-columns:1fr;gap:.5rem}
-  .rail{display:flex;flex-wrap:wrap;gap:.3rem .8rem}
-  .about-grid{grid-template-columns:1fr}
-  .portrait{max-width:11rem}
-  .photo{max-width:14rem}
+  .record{grid-template-columns:1fr;gap:8px}
+  .rail{display:flex;flex-wrap:wrap;gap:4px 12px}
+  .rail canvas{flex:0 0 160px;margin:8px calc(100% - 160px) 0 0}
+  .about-grid,.about-grid.fit{grid-template-columns:1fr}
+  .photo{max-width:224px}
+  .photo-fit{min-height:0;max-width:224px;aspect-ratio:4/5}
   .pub{grid-template-columns:1fr}
-  .honors li{grid-template-columns:1.4rem 1fr}
+  .honors li{grid-template-columns:1fr}
   .honors .yr{display:none}
-  .mark span{display:none}
 }
 @media (prefers-reduced-motion:no-preference){
   /* only on a page switch the visitor made, never on first load, and never from fully hidden */
-  .view.enter>.wrap>*,.view.enter>.banner>.wrap>*{animation:rise .45s ease}
+  .view.enter>.wrap>*,.view.enter>.banner>.wrap>*{animation:rise .4s var(--ease) both}
   .view.enter>.wrap>*:nth-child(2){animation-delay:.04s}
   .view.enter>.wrap>*:nth-child(3){animation-delay:.08s}
   .view.enter>.wrap>*:nth-child(n+4){animation-delay:.12s}
-  @keyframes rise{from{opacity:.3;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @keyframes rise{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:none}}
 }
 @media (prefers-reduced-motion:reduce){.ctl[data-pause]{display:none}}
+@media (pointer:coarse){.nav a,.theme,.chip,.ctl,.rng{height:40px}.theme{width:40px}}
+.skip{position:absolute;left:16px;top:-48px;z-index:30;height:36px;padding:0 12px;display:inline-flex;align-items:center;border-radius:8px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:500;text-decoration:none}
+.skip:focus{top:12px}
+main:focus{outline:none}
 
-.clip a.thumb.has-thumb{background-size:cover;background-position:center}
-.clip a.thumb.has-thumb span{background:rgba(8,18,32,.55);border-radius:50%}
+.clip a.thumb.has-thumb{background-size:cover;background-position:center;color:#f1e8d4}
+.clip a.thumb.has-thumb span{background:rgba(8,18,32,.55)}
+.clip a.thumb.has-thumb:hover span{background:rgba(8,18,32,.8)}
 </style>
 </head>
 <body>
@@ -252,12 +261,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:baseline;p
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.500v13l10.500-6.500z"/></symbol>
   <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="15" r="5"/><path d="M9 3.500l3 6.500 3-6.500"/></symbol>
   <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3.500l7.500 4.200v8.600L12 20.500l-7.500-4.200V7.700zM4.500 7.700 12 12l7.500-4.300M12 12v8.500"/></symbol>
+  <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.500c2.500-1 5.500-1 8 .5 2.500-1.500 5.500-1.500 8-.5v13c-2.500-1-5.500-1-8 .5-2.500-1.500-5.500-1.500-8-.5zM12 6v13"/></symbol>
 </defs></svg>
 
+<a class="skip" href="#main">Skip to content</a>
 <header class="bar">
   <div class="wrap">
-    <a class="mark" href="#about">Sarah <span>Zhang</span></a>
+    <a class="mark" href="#about">Sarah Zhang</a>
     <nav class="nav" aria-label="Pages">
       <a href="#about"><svg class="ic"><use href="#i-user"/></svg>About</a>
       <a href="#academics"><svg class="ic"><use href="#i-cap"/></svg>Academics</a>
@@ -267,44 +278,44 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:baseline;p
       <a href="#skating"><svg class="ic"><use href="#i-skate"/></svg>Skating</a>
       <a href="#contact"><svg class="ic"><use href="#i-mail"/></svg>Contact</a>
     </nav>
-    <button class="theme" id="themeBtn" type="button" aria-label="Switch between navy and light blue" title="Switch between navy and light blue">◐</button>
+    <button class="theme" id="themeBtn" type="button" aria-label="Switch between navy and light blue" title="Switch between navy and light blue"><svg class="ic"><use href="#i-theme"/></svg></button>
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
 
 <!-- ═════════ ABOUT ═════════ -->
 <section class="view" id="v-about">
   <div class="banner tall"><canvas class="bg" data-scene="ribbon" data-fluid data-col="blue" aria-hidden="true"></canvas><div class="wrap">
     <div class="hero">
       <h1>Sarah Zhang</h1>
-      <p class="tagline">Chemistry and economics at Harvard. Business intelligence, strategy consulting, and quantitative research on how capital is allocated in drug development.</p>
+      <p class="tagline">Chemistry and economics at Harvard, with business intelligence, strategy consulting, and quantitative research on how capital is allocated in drug development</p>
       <div class="where"><span>Cambridge, MA</span><span>A.B. Candidate, Class of 2029</span><span>Violinist &amp; ice dancer</span></div>
       <div class="links">
         <a class="btn primary" href="#contact"><svg class="ic"><use href="#i-mail"/></svg>Get in touch</a>
         <a class="btn" href="sarah-zhang-resume.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-doc"/></svg>Résumé (PDF)</a>
-        <a class="btn" href="sarah-zhang-cv.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-doc"/></svg>Academic CV (PDF)</a>
+        <a class="quiet" href="sarah-zhang-cv.pdf" target="_blank" rel="noopener">Academic CV (PDF)</a>
       </div>
     </div>
   </div></div>
   <div class="wrap">
-    <div class="about-grid">
+    <div class="about-grid fit">
       <div class="prose">
-        <p>I'm a sophomore at Harvard studying <strong>chemistry and economics</strong>. I am a Business Intelligence Intern at <strong>Scientist.com</strong>, where I build dashboards and SQL data models for the company and its life-science suppliers, and a Case Team Leader with the <strong>Harvard Undergraduate Consulting Group</strong>, where my team delivered a 12-month business intelligence roadmap to a client's C-suite.</p>
+        <p>I'm a sophomore at Harvard studying <strong>chemistry and economics</strong>. I'm a <strong>Research Assistant</strong> at Scion Life Sciences, where I develop the Resource Allocation Need index, a rank-based measure of how underfunded a therapeutic indication is relative to its disease burden. I'm also a <strong>Business Intelligence Intern</strong> at Scientist.com, where I build dashboards and SQL data models for the company and its life-science suppliers, and a <strong>Case Team Leader</strong> with the <strong>Harvard Undergraduate Consulting Group</strong>, where my team delivered a 12-month business intelligence roadmap to a client's C-suite.</p>
         <p>My research pairs computation with the bench: molecular dynamics simulations and deep mutational scans to predict what a mutation does to a protein, then experiments to check. Before Harvard, my cryo-electron microscopy work on the <em>Vibrio cholerae</em> flagellum at the Yale School of Medicine became a <strong>co-first-author paper in <em>Nature Microbiology</em></strong>.</p>
         <p>I've played violin since I was 8, and I compete in <strong>ice dance and ice theater</strong>.</p>
       </div>
-      <img class="photo" src="portrait.jpg" alt="Portrait of Sarah Zhang" width="864" height="1080">
+      <div class="photo-fit"><img class="photo" src="portrait.jpg" alt="Portrait of Sarah Zhang" width="864" height="1080"></div>
     </div>
 
     <h2 class="sub-h">Where to go next</h2>
     <div class="doors">
-      <a class="door" href="#academics" style="--dc:var(--sky)"><svg class="ic"><use href="#i-cap"/></svg><b>Academics</b><span>Education, the paper, posters, honors</span></a>
-      <a class="door" href="#research" style="--dc:var(--blue)"><svg class="ic"><use href="#i-flask"/></svg><b>Research</b><span>Cholera flagella, GPCR mutational scans, enzyme dynamics</span></a>
-      <a class="door" href="#industry" style="--dc:var(--teal)"><svg class="ic"><use href="#i-chart"/></svg><b>Industry</b><span>Business intelligence, consulting, drug-development analytics</span></a>
-      <a class="door" href="#violin" style="--dc:var(--red)"><svg class="ic"><use href="#i-fhole"/></svg><b>Violin</b><span>Performance videos</span></a>
-      <a class="door" href="#skating" style="--dc:var(--sky)"><svg class="ic"><use href="#i-skate"/></svg><b>Skating</b><span>Ice dance and ice theater</span></a>
-      <a class="door" href="#contact" style="--dc:var(--blue)"><svg class="ic"><use href="#i-mail"/></svg><b>Contact</b><span>Email, LinkedIn, ORCID</span></a>
+      <a class="door" href="#academics"><svg class="ic"><use href="#i-cap"/></svg><b>Academics</b><span>Education, the paper, posters, honors</span></a>
+      <a class="door" href="#research"><svg class="ic"><use href="#i-flask"/></svg><b>Research</b><span>Cholera flagella, GPCR mutational scans, enzyme dynamics</span></a>
+      <a class="door" href="#industry"><svg class="ic"><use href="#i-chart"/></svg><b>Industry</b><span>Business intelligence, consulting, drug-development analytics</span></a>
+      <a class="door" href="#violin"><svg class="ic"><use href="#i-fhole"/></svg><b>Violin</b><span>Performance videos</span></a>
+      <a class="door" href="#skating"><svg class="ic"><use href="#i-skate"/></svg><b>Skating</b><span>Ice dance and ice theater</span></a>
+      <a class="door" href="#contact"><svg class="ic"><use href="#i-mail"/></svg><b>Contact</b><span>Email, LinkedIn, ORCID</span></a>
     </div>
   </div>
 </section>
@@ -312,12 +323,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:baseline;p
 <!-- ═════════ ACADEMICS ═════════ -->
 <section class="view" id="v-academics">
   <div class="banner"><canvas class="bg" data-scene="lattice" data-fluid data-col="sky" aria-hidden="true"></canvas><div class="wrap">
-    <span class="eyebrow"><svg class="ic"><use href="#i-cap"/></svg>Academics</span>
-    <h1 class="page-h">Coursework, papers, and posters</h1>
-    <p class="page-sub">Harvard chemistry and economics, a co-first-author paper in <em>Nature Microbiology</em>, and the work I've presented at conferences.</p>
+    <span class="eyebrow">Academics</span>
+    <h1 class="page-h">Education, publications, and presentations</h1>
+    <p class="page-sub">Harvard chemistry and economics, a co-first-author paper in <em>Nature Microbiology</em>, and the work I've presented at conferences</p>
   </div></div>
   <div class="wrap">
-    <h2 class="sub-h" style="margin-top:0"><svg class="ic"><use href="#i-book"/></svg>Publications</h2>
+    <h2 class="sub-h" style="margin-top:0">Publications</h2>
     <div class="pub">
       <canvas data-scene="xsec" data-w="100" data-h="100" role="img" aria-label="Rotating cross-section of a sheathed flagellar filament"></canvas>
       <div>
@@ -334,7 +345,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:baseline;p
       </div>
     </div>
 
-    <div class="pub solo">
+    <div class="pub">
+      <canvas data-scene="space" data-w="100" data-h="100" role="img" aria-label="Two people, each ringed by their personal space, approaching until the rings meet and then stepping back"></canvas>
       <div>
         <p class="cite">Li, R., <b>Zhang, S.</b>, He, R., &amp; Zhang, M. “A Review of Autism Spectrum Disorder and Interpersonal Space Perception.” <em>2025 IEEE Integrated STEM Education Conference (ISEC)</em>, Princeton, NJ (2025).</p>
         <div class="meta"><span>DOI 10.1109/ISEC64801.2025.11147259</span></div>
@@ -344,17 +356,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:baseline;p
       </div>
     </div>
 
-    <h2 class="sub-h"><svg class="ic"><use href="#i-cap"/></svg>Education</h2>
-    <div class="record" style="border-top:none;padding-top:.3rem">
-      <div class="rail"><span class="org">2025 — 2029</span>Cambridge, MA</div>
+    <h2 class="sub-h">Education</h2>
+    <div class="record" style="border-top:none;padding-top:4px">
+      <div class="rail"><span class="org">2025 – 2029</span>Cambridge, MA</div>
       <div>
         <h3>Harvard University</h3>
         <div class="role">A.B. Candidate, Chemistry and Economics</div>
-        <ul><li>Expected May 2029</li></ul>
-        <details class="course">
-          <summary>Selected coursework</summary>
-          <div class="tags"><span class="tag">Chem 10</span><span class="tag">Chem 20</span><span class="tag">Chem 30</span><span class="tag">Math 21A</span><span class="tag">Math 21B</span><span class="tag">BCMP 230</span><span class="tag">Econ 1011A</span></div>
-        </details>
+        <ul><li>Expected May 2029</li><li>GPA: 4.0</li><li>John Harvard Scholar</li></ul>
+        <p class="grp">Selected coursework</p>
+        <div class="tags"><span class="tag">Chem 10</span><span class="tag">Chem 20</span><span class="tag">Chem 30</span><span class="tag">Math 21A</span><span class="tag">Math 21B</span><span class="tag">BCMP 230</span><span class="tag">Econ 1011A</span></div>
       </div>
     </div>
     <div class="record">
@@ -366,13 +376,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:baseline;p
       </div>
     </div>
 
-    <h2 class="sub-h"><svg class="ic"><use href="#i-doc"/></svg>Presentations &amp; conferences</h2>
+    <h2 class="sub-h">Presentations &amp; conferences</h2>
     <div class="grid2">
       <div class="card">
-        <span class="when"><svg class="ic"><use href="#i-medal"/></svg>2025 · Harvard Chem 10</span>
-        <h3>Best Poster Award</h3>
-        <p>“Effects of Mutations on the Bond Dipoles and Electronic Stabilization Energy of Fructose 1,6-Bisphosphate Aldolase.”</p>
-        <div class="out"><a class="chip" href="chem10-presentation.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-doc"/></svg>Final presentation (PDF)</a></div>
+        <span class="when">Nov 2026 · Suffolk University, Boston</span>
+        <h3>New England McNair Undergraduate Research &amp; Creative Scholarship Conference (NE-MURCS)</h3>
+        <p>“Dissecting Structural Determinants of Biased Signaling in RXFP1.” Poster presentation, with faculty mentor Andrew C. Kruse.</p>
+        <div class="out"><a class="chip" href="https://www.newenglandmurcs.org/explore-presentation-abstracts" target="_blank" rel="noopener"><svg class="ic"><use href="#i-doc"/></svg>Abstract</a><a class="chip" href="nrcp-poster.jpg" data-zoom="NE-MURCS poster: Dissecting Structural Determinants of Biased Signaling in RXFP1"><svg class="ic"><use href="#i-doc"/></svg>View poster</a></div>
       </div>
       <div class="card">
         <span class="when">Oct 2026 · University of Pennsylvania</span>
@@ -381,20 +391,22 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:baseline;p
         <div class="out"><a class="chip" href="nrcp-poster.jpg" data-zoom="NRCP poster: Dissecting Structural Determinants of Biased Signaling in RXFP1"><svg class="ic"><use href="#i-doc"/></svg>View poster</a></div>
       </div>
       <div class="card">
-        <span class="when">Nov 2026 · Suffolk University, Boston</span>
-        <h3>New England McNair Undergraduate Research &amp; Creative Scholarship Conference (NE-MURCS)</h3>
-        <p>“Dissecting Structural Determinants of Biased Signaling in RXFP1.” Poster presentation, with faculty mentor Andrew Kruse.</p>
-        <div class="out"><a class="chip" href="https://www.newenglandmurcs.org/explore-presentation-abstracts" target="_blank" rel="noopener"><svg class="ic"><use href="#i-doc"/></svg>Abstract</a><a class="chip" href="nrcp-poster.jpg" data-zoom="NE-MURCS poster: Dissecting Structural Determinants of Biased Signaling in RXFP1"><svg class="ic"><use href="#i-doc"/></svg>View poster</a></div>
+        <span class="when">2025 · Harvard Chem 10</span>
+        <h3>Best Poster Award</h3>
+        <p>“Effects of Mutations on the Bond Dipoles and Electronic Stabilization Energy of Fructose 1,6-Bisphosphate Aldolase.”</p>
+        <div class="out"><a class="chip" href="chem10-presentation.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-doc"/></svg>Final presentation (PDF)</a></div>
       </div>
     </div>
 
-    <h2 class="sub-h"><svg class="ic"><use href="#i-medal"/></svg>Honors</h2>
+    <h2 class="sub-h">Honors</h2>
     <ul class="honors">
-      <li><svg class="ic"><use href="#i-medal"/></svg><span class="yr">2025</span><span><b>Best Poster Award</b>, Harvard Chem 10</span></li>
-      <li><svg class="ic"><use href="#i-medal"/></svg><span class="yr">2025</span><span><b>Valedictorian</b>, Beverly Hills High School</span></li>
-      <li><svg class="ic"><use href="#i-medal"/></svg><span class="yr">2025</span><span><b>National Merit Scholar</b></span></li>
-      <li><svg class="ic"><use href="#i-skate"/></svg><span class="yr">2024</span><span><b>Double Gold Medalist</b>, U.S. Figure Skating</span></li>
-      <li><svg class="ic"><use href="#i-fhole"/></svg><span class="yr">2023</span><span><b>Concertmistress</b>, All-State String Orchestra</span></li>
+      <li><span class="yr">2026</span><span><b>Member Spotlight</b>, Harvard Undergraduate Consulting Group — one of 3 among more than 100 members</span></li>
+      <li><span class="yr">2025</span><span><b>Best Poster Award</b>, Harvard Chem 10</span></li>
+      <li><span class="yr">2025</span><span><b>Valedictorian</b>, Beverly Hills High School</span></li>
+      <li><span class="yr">2025</span><span><b>National Merit Scholar</b></span></li>
+      <li><span class="yr">2024</span><span><b>Double Gold Medalist</b>, U.S. Figure Skating</span></li>
+      <li><span class="yr">2023</span><span><b>Concertmistress</b>, All-State String Orchestra</span></li>
+      <li><span class="yr">2023</span><span><b>Concertmistress</b>, Los Angeles Youth Philharmonic Orchestra</span></li>
     </ul>
   </div>
 </section>
@@ -402,42 +414,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:baseline;p
 <!-- ═════════ RESEARCH ═════════ -->
 <section class="view" id="v-research">
   <div class="banner"><canvas class="bg" data-scene="helix" data-fluid data-col="blue" aria-hidden="true"></canvas><div class="wrap">
-    <span class="eyebrow"><svg class="ic"><use href="#i-flask"/></svg>Research</span>
-    <h1 class="page-h">Cryo-EM, simulation, and the bench</h1>
-    <p class="page-sub">Three labs, one through-line: predict how structure sets function, then check it experimentally.</p>
+    <span class="eyebrow">Research</span>
+    <h1 class="page-h">Research experience</h1>
+    <p class="page-sub">Structural biology and computational chemistry at Harvard Medical School, Vanderbilt University, and the Yale School of Medicine</p>
   </div></div>
   <div class="wrap">
-    <figure class="fig">
-      <div class="fig-scroll"><canvas id="c-vibrio" data-scene="vibrio" data-w="900" data-h="360" role="img" aria-label="Animated diagram of Vibrio cholerae: a curved cell body with a motor at one pole spinning a single sheathed flagellum, and an inset cross-section showing the filament core inside the membrane sheath"></canvas></div>
-      <figcaption>
-        <p>How <em>Vibrio cholerae</em> swims: a motor at the cell pole spins a single flagellum, and the helical wave travelling down the filament pushes the cell forward. Unlike most bacterial flagella, this one is wrapped in a sheath continuous with the outer membrane. At Yale I solved in-situ cryo-EM structures of the sheathed and unsheathed filament, at 2.73 Å and 2.98 Å, to see how the flagellins FlaA–FlaD are arranged inside intact cells.</p>
-        <div class="fig-ctl">
-          <button class="ctl" type="button" data-sheath="c-vibrio">Remove sheath</button>
-          <button class="ctl" type="button" data-pause="c-vibrio">Pause</button>
-        </div>
-      </figcaption>
-    </figure>
-
     <div class="record" style="border-top:none;padding-top:0">
-      <div class="rail"><span class="org">Jul — Aug 2024</span>Yale School of Medicine</div>
-      <div>
-        <h3>Microbial Sciences Institute</h3>
-        <div class="role">Research Intern</div>
-        <ul>
-          <li>Solved 2.73 Å and 2.98 Å in-situ cryo-EM structures of <em>Vibrio cholerae</em> sheathed and unsheathed flagella using CryoSPARC and Coot, revealing filament architecture and the spatial organization of flagellins (FlaA–FlaD) in intact cells</li>
-          <li>Elucidated assembly and rotation mechanisms of sheathed flagella, with implications for bacterial motility and pathogenesis</li>
-        </ul>
-        <div class="tags"><span class="tag">Cryo-EM</span><span class="tag">CryoSPARC</span><span class="tag">Coot</span></div>
-        <div class="out">
-          <a class="chip" href="https://doi.org/10.1038/s41564-025-02161-x" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ext"/></svg>Nature Microbiology paper</a>
-          <a class="chip" href="#academics"><svg class="ic"><use href="#i-cube"/></svg>Structures and maps</a>
-          <a class="chip" href="https://medicine.yale.edu/lab/jun-liu/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ext"/></svg>Liu lab at Yale</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="record">
-      <div class="rail"><span class="org">Oct 2025 — present</span>Harvard Medical School</div>
+      <div class="rail"><span class="org">Oct 2025 – present</span>Harvard Medical School</div>
       <div>
         <h3>Biological Chemistry &amp; Molecular Pharmacology</h3>
         <div class="role">Undergraduate Research Fellow</div>
@@ -447,12 +430,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:baseline;p
           <li>Clone and validate RXFP1, TSHR, FSHR, and LH/CGR chimeras, and engineer mammalian cell expression and signaling assays to characterize GPCR structure–function relationships</li>
         </ul>
         <figure class="fig inline">
-          <div class="fig-scroll"><canvas data-scene="gpcr" data-w="900" data-h="440" role="img" aria-label="Cartoon of RXFP1 in a membrane: an ectodomain made of a leucine-rich repeat horseshoe and an LDLa module on a flexible linker sits above a seven-helix core. Relaxin-2 binds the horseshoe, the LDLa module swings down onto ECL2 and the hinge, TM6 opens, and a G protein couples while beta-arrestin barely arrives"></canvas></div>
-          <figcaption><p>How relaxin-2 turns RXFP1 on. The hormone binds the leucine-rich repeat horseshoe; the ectodomain reorganizes so the LDLa module and linker helix press on ECL2 and the hinge, TM6 swings out, and the core couples a G protein. Both arms are available to the receptor, but signaling is heavily biased: cAMP goes up while β-arrestin recruitment stays near baseline. Schematic, after Figure 1 of the NRCP poster.</p></figcaption>
-        </figure>
-        <figure class="fig inline">
-          <a class="figlink" href="rxfp1-dms.jpg" data-zoom="Deep mutational scanning of RXFP1: mutagenesis, Golden Gate cloning, transformation and DNA purification, transfection and selection, flow cytometry sorting, sequencing and classification"><img class="figimg" src="rxfp1-dms.jpg" alt="Six-step deep mutational scanning workflow for RXFP1: mutagenesis of 756 amino acids into 19,708 designed variants, Golden Gate cloning, transformation and plasmid purification, transfection and selection, FACS sorting by receptor activation, and next-generation sequencing producing per-variant fitness scores"></a>
-          <figcaption><p>The deep mutational scan itself, from my NRCP poster: every missense, insertion, and deletion variant across all 756 residues is built, sorted by receptor activation, and sequenced to give each variant a fitness score. Click to enlarge.</p></figcaption>
+          <div class="fig-scroll"><canvas id="c-gpcr" data-click="ligand" data-scene="gpcr" data-w="900" data-h="440" role="img" aria-label="Cartoon of RXFP1 in a membrane: an ectodomain made of a leucine-rich repeat horseshoe and an LDLa module on a flexible linker sits above a seven-helix core. Relaxin-2 binds the horseshoe, the LDLa module swings down onto ECL2 and the hinge, TM6 opens, and a G protein couples while beta-arrestin barely arrives"></canvas></div>
+          <figcaption><p>Two ways to turn RXFP1 on. Relaxin-2 binds the leucine-rich repeat horseshoe; the ectodomain reorganizes so the LDLa module and linker helix press on ECL2 and the hinge, TM6 swings out, and the core couples a G protein, while β-arrestin recruitment stays near baseline. AZD5462, a small-molecule agonist, binds in the transmembrane domain instead: it also fully activates cAMP, though less potently, and unlike relaxin-2 it recruits β-arrestin. Schematic, after Figure 1 of the NRCP poster.</p>
+            <div class="fig-ctl">
+              <button class="ctl" type="button" data-ligand="c-gpcr" data-lig="relaxin" data-name="relaxin-2">Add relaxin-2</button>
+              <button class="ctl" type="button" data-ligand="c-gpcr" data-lig="azd" data-name="AZD5462">Add AZD5462</button>
+            </div>
+          </figcaption>
         </figure>
         <div class="tags"><span class="tag">CHARMM-GUI</span><span class="tag">Deep mutational scanning</span><span class="tag">GPCR signaling</span><span class="tag">Cell assays</span></div>
         <div class="out">
@@ -463,7 +447,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:baseline;p
     </div>
 
     <div class="record">
-      <div class="rail"><span class="org">Jul 2024 — Jun 2025</span>Vanderbilt University</div>
+      <div class="rail"><span class="org">Jul 2024 – Jun 2025</span>Vanderbilt University</div>
       <div>
         <h3>Department of Chemistry</h3>
         <div class="role">Research Intern</div>
@@ -472,14 +456,46 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:baseline;p
           <li>Ran simulations analyzing how conformational dynamics around the non-heme Fe catalytic center influence substrate positioning, radical formation, and catalytic oxygenation in lipoxygenase</li>
         </ul>
         <figure class="fig inline">
-          <div class="fig-scroll"><canvas data-scene="fe" data-w="900" data-h="250" role="img" aria-label="An iron atom with five coordinating atoms jittering around it and a substrate chain nearby; beside it, a scrolling trace of the system's energy over time"></canvas></div>
-          <figcaption><p>Molecular dynamics around the non-heme iron of lipoxygenase. The system's energy never sits still along a trajectory; how much it fluctuates is what a heat capacity is computed from, which is the calculation I added to EnzyHTP.</p></figcaption>
+          <div class="fig-scroll"><canvas id="c-fe" data-scene="fe" data-w="900" data-h="250" role="img" aria-label="An iron atom with five coordinating atoms jittering around it and a substrate chain nearby; beside it, a scrolling trace of the system's energy over time"></canvas></div>
+          <figcaption><p>Molecular dynamics around the non-heme iron of lipoxygenase. The system's energy never sits still along a trajectory; how much it fluctuates is what a heat capacity is computed from, which is the calculation I added to EnzyHTP.</p>
+            <div class="fig-ctl">
+              <label class="rng">Temperature<input type="range" min="0.3" max="1.8" step="0.05" value="1" data-set="c-fe" data-attr="data-temp"></label>
+              <button class="ctl" type="button" data-pause="c-fe">Pause</button>
+            </div>
+          </figcaption>
         </figure>
         <div class="tags"><span class="tag">Python</span><span class="tag">EnzyHTP</span><span class="tag">QM/MM</span><span class="tag">Enzyme catalysis</span></div>
         <div class="out">
-          <a class="chip" href="https://github.com/ChemBioHTP/EnzyHTP"><svg class="ic"><use href="#i-code"/></svg>EnzyHTP on GitHub</a>
-          <a class="chip todo" href="#research"><svg class="ic"><use href="#i-code"/></svg>Your pull request</a>
-          <a class="chip" href="chem10-presentation.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-doc"/></svg>Chem 10 presentation (PDF)</a>
+          <a class="chip" href="https://github.com/ChemBioHTP/EnzyHTP" target="_blank" rel="noopener"><svg class="ic"><use href="#i-code"/></svg>EnzyHTP on GitHub</a>
+          <a class="chip" href="https://lab.vanderbilt.edu/zyang-lab/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ext"/></svg>Yang lab at Vanderbilt</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="record">
+      <div class="rail"><span class="org">Jul – Aug 2024</span>Yale School of Medicine</div>
+      <div>
+        <h3>Microbial Sciences Institute</h3>
+        <div class="role">Research Intern</div>
+        <ul>
+          <li>Solved 2.73 Å and 2.98 Å in-situ cryo-EM structures of <em>Vibrio cholerae</em> sheathed and unsheathed flagella using CryoSPARC and Coot, revealing filament architecture and the spatial organization of flagellins (FlaA–FlaD) in intact cells</li>
+          <li>Elucidated assembly and rotation mechanisms of sheathed flagella, with implications for bacterial motility and pathogenesis</li>
+        </ul>
+        <figure class="fig inline">
+          <div class="fig-scroll"><canvas id="c-vibrio" data-click="sheath" data-scene="vibrio" data-w="900" data-h="360" role="img" aria-label="Animated diagram of Vibrio cholerae: a curved cell body with a motor at one pole spinning a single sheathed flagellum, and an inset cross-section showing the filament core inside the membrane sheath"></canvas></div>
+          <figcaption>
+            <p>How <em>Vibrio cholerae</em> swims: a motor at the cell pole spins a single flagellum, and the helical wave traveling down the filament pushes the cell forward. Unlike most bacterial flagella, this one is wrapped in a sheath continuous with the outer membrane. At Yale I solved in-situ cryo-EM structures of the sheathed and unsheathed filament, at 2.73 Å and 2.98 Å, to see how the flagellins FlaA–FlaD are arranged inside intact cells.</p>
+            <div class="fig-ctl">
+              <button class="ctl" type="button" data-sheath="c-vibrio">Remove sheath</button>
+              <button class="ctl" type="button" data-pause="c-vibrio">Pause</button>
+            </div>
+          </figcaption>
+        </figure>
+        <div class="tags"><span class="tag">Cryo-EM</span><span class="tag">CryoSPARC</span><span class="tag">Coot</span></div>
+        <div class="out">
+          <a class="chip" href="https://doi.org/10.1038/s41564-025-02161-x" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ext"/></svg>Nature Microbiology paper</a>
+          <a class="chip" href="#academics"><svg class="ic"><use href="#i-cube"/></svg>Structures and maps</a>
+          <a class="chip" href="https://medicine.yale.edu/lab/jun-liu/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ext"/></svg>Liu lab at Yale</a>
         </div>
       </div>
     </div>
@@ -487,15 +503,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:baseline;p
 </section>
 
 <!-- ═════════ INDUSTRY ═════════ -->
-<section class="view" id="v-industry" data-accent="teal">
-  <div class="banner deep"><canvas class="bg" data-scene="streams" data-fluid data-col="teal" aria-hidden="true"></canvas><div class="wrap">
-    <span class="eyebrow"><svg class="ic"><use href="#i-chart"/></svg>Industry</span>
-    <h1 class="page-h">Data and strategy</h1>
-    <p class="page-sub">The other half of what I do: making life-science data usable by the people who have to decide things with it.</p>
+<section class="view" id="v-industry">
+  <div class="banner"><canvas class="bg" data-scene="streams" data-fluid data-col="teal" aria-hidden="true"></canvas><div class="wrap">
+    <span class="eyebrow">Industry</span>
+    <h1 class="page-h">Industry experience</h1>
+    <p class="page-sub">Drug-development analytics at Scion Life Sciences, business intelligence at Scientist.com, and consulting with the Harvard Undergraduate Consulting Group</p>
   </div></div>
   <div class="wrap">
     <div class="record" style="border-top:none;padding-top:0">
-      <div class="rail"><span class="org">Sept 2026 — present</span>Scion</div>
+      <div class="rail"><span class="org">Sep 2026 – present</span>Scion<canvas data-scene="rank" data-w="160" data-h="80" role="img" aria-label="Indications ranked by unmet need on the left and by funding on the right, joined by lines that cross"></canvas></div>
       <div>
         <h3>Scion Life Sciences</h3>
         <div class="role">Research Assistant</div>
@@ -505,11 +521,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:baseline;p
           <li>Rebuild the disease-burden side against the GBD 2023 release and test a DALY-based alternative score as a sensitivity analysis, toward a manuscript in preparation</li>
         </ul>
         <div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">Global Burden of Disease</span><span class="tag">Pharmaprojects</span></div>
+        <div class="out"><a class="chip" href="https://www.scionlifesciences.com/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ext"/></svg>scionlifesciences.com</a></div>
       </div>
     </div>
 
     <div class="record">
-      <div class="rail"><span class="org">Jun 2026 — present</span>Scientist.com</div>
+      <div class="rail"><span class="org">Jun 2026 – present</span>Scientist.com<canvas data-scene="bars" data-w="160" data-h="80" role="img" aria-label="A small bar chart whose bars update"></canvas></div>
       <div>
         <h3>Scientist.com</h3>
         <div class="role">Business Intelligence Intern</div>
@@ -519,12 +536,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:baseline;p
           <li>Translate open-ended stakeholder questions into repeatable queries and self-serve reporting</li>
         </ul>
         <div class="tags"><span class="tag">SQL</span><span class="tag">dbt</span><span class="tag">Apache Superset</span><span class="tag">Reveal BI</span></div>
-        <div class="out"><a class="chip" href="https://www.scientist.com"><svg class="ic"><use href="#i-ext"/></svg>scientist.com</a></div>
+        <div class="out"><a class="chip" href="https://www.scientist.com" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ext"/></svg>scientist.com</a></div>
       </div>
     </div>
 
     <div class="record">
-      <div class="rail"><span class="org">Jan 2026 — present</span>Harvard</div>
+      <div class="rail"><span class="org">Jan 2026 – present</span>Harvard<canvas data-scene="road" data-w="160" data-h="80" role="img" aria-label="A three-phase roadmap across twelve months, filling in from left to right"></canvas></div>
       <div>
         <h3>Harvard Undergraduate Consulting Group</h3>
         <div class="role">Case Team Leader · previously Associate and Case Team Analyst</div>
@@ -532,6 +549,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:baseline;p
           <li>Advised a global scientific research marketplace (thousands of suppliers, billions in annual R&amp;D spend) on using proprietary data assets to create new value; presented recommendations to the client C-suite</li>
           <li>Conducted 9 stakeholder interviews spanning product, supply, client, and compliance functions</li>
           <li>Delivered a phased 12-month roadmap of priority BI features, AI-driven use cases, governance guardrails, and success KPIs</li>
+          <li>Received a member Spotlight, given to 3 of the club's more than 100 members in a semester</li>
         </ul>
         <div class="tags"><span class="tag">Strategy</span><span class="tag">Stakeholder research</span><span class="tag">Roadmapping</span></div>
         <div class="out"><a class="chip" href="https://www.harvardconsulting.org/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ext"/></svg>HUCG website</a></div>
@@ -541,14 +559,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:baseline;p
 </section>
 
 <!-- ═════════ VIOLIN ═════════ -->
-<section class="view" id="v-violin" data-accent="red">
-  <div class="banner deep"><canvas class="bg" data-scene="strings" data-fluid data-col="red" aria-hidden="true"></canvas><div class="wrap">
-    <span class="eyebrow"><svg class="ic"><use href="#i-fhole"/></svg>Violin</span>
-    <h1 class="page-h">Solo, chamber, and orchestra</h1>
-    <p class="page-sub">Recordings, ensembles, and certifications. Studied with Ambroise Aubrun and Henry Gronnier.</p>
+<section class="view" id="v-violin">
+  <div class="banner"><canvas class="bg" data-scene="strings" data-fluid data-col="red" aria-hidden="true"></canvas><div class="wrap">
+    <span class="eyebrow">Violin</span>
+    <h1 class="page-h">Violin performance</h1>
+    <p class="page-sub">Recordings, ensembles, competitions, and certifications, with studies under Ambroise Aubrun and Henry Gronnier</p>
   </div></div>
   <div class="wrap">
-    <h2 class="sub-h" style="margin-top:0"><svg class="ic"><use href="#i-play"/></svg>Recordings</h2>
+    <h2 class="sub-h" style="margin-top:0">Recordings</h2>
     <div class="media">
       <div class="clip"><a class="thumb has-thumb" href="https://youtu.be/cMZ0qL2qQhY" target="_blank" rel="noopener" style="background-image:url(https://img.youtube.com/vi/cMZ0qL2qQhY/hqdefault.jpg)" aria-label="Play Bach, Violin Sonata No. 2 in A minor, Grave"><span><svg class="ic"><use href="#i-play"/></svg></span></a><div class="body"><span class="when">Johann Sebastian Bach</span><h3>Violin Sonata No. 2 in A minor, BWV 1003</h3><p>Grave</p></div></div>
       <div class="clip"><a class="thumb has-thumb" href="https://youtu.be/BPKbVKM29ac" target="_blank" rel="noopener" style="background-image:url(https://img.youtube.com/vi/BPKbVKM29ac/hqdefault.jpg)" aria-label="Play Bach, Violin Sonata No. 2 in A minor, Allegro"><span><svg class="ic"><use href="#i-play"/></svg></span></a><div class="body"><span class="when">Johann Sebastian Bach</span><h3>Violin Sonata No. 2 in A minor, BWV 1003</h3><p>Allegro</p></div></div>
@@ -557,88 +575,81 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:baseline;p
       <div class="clip"><a class="thumb has-thumb" href="https://youtu.be/X6YzV0QB7Tg" target="_blank" rel="noopener" style="background-image:url(https://img.youtube.com/vi/X6YzV0QB7Tg/hqdefault.jpg)" aria-label="Play Paganini, Caprice No. 20"><span><svg class="ic"><use href="#i-play"/></svg></span></a><div class="body"><span class="when">Niccolò Paganini</span><h3>Caprice No. 20</h3></div></div>
       <div class="clip"><a class="thumb has-thumb" href="https://youtu.be/-36Rm1JbFMw" target="_blank" rel="noopener" style="background-image:url(https://img.youtube.com/vi/-36Rm1JbFMw/hqdefault.jpg)" aria-label="Play Florence Price, Deserted Garden"><span><svg class="ic"><use href="#i-play"/></svg></span></a><div class="body"><span class="when">Florence Price</span><h3>Deserted Garden</h3></div></div>
     </div>
-    <h2 class="sub-h"><svg class="ic"><use href="#i-fhole"/></svg>Ensembles &amp; leadership</h2>
+    <h2 class="sub-h">Ensembles &amp; leadership</h2>
     <ul class="honors">
-      <li><svg class="ic"><use href="#i-medal"/></svg><span class="yr">2023</span><span><b>Concertmistress</b>, All-State String Orchestra — chosen from 24 first violins and more than 500 applicants statewide, for the performance at Bing Concert Hall, Stanford University</span></li>
-      <li><svg class="ic"><use href="#i-medal"/></svg><span class="yr">2023</span><span><b>Concertmistress</b>, Los Angeles Youth Philharmonic Orchestra — of 24 selected first violins, at Walt Disney Concert Hall</span></li>
-      <li><svg class="ic"><use href="#i-fhole"/></svg><span class="yr"></span><span><b>Harvard Bach Society Orchestra</b></span></li>
+      <li><span class="yr">2025–</span><span><a href="https://bachsocietyorchestra.org/" target="_blank" rel="noopener"><b>Harvard Bach Society Orchestra</b></a>, first violin</span></li>
+      <li><span class="yr">2025–</span><span><a href="https://www.harvardpops.com/" target="_blank" rel="noopener"><b>Harvard Pops Orchestra</b></a>, second violin</span></li>
+      <li><span class="yr">2023</span><span><b>Concertmistress</b>, All-State String Orchestra — chosen from 24 first violins and more than 500 applicants statewide, for the performance at Bing Concert Hall, Stanford University</span></li>
+      <li><span class="yr">2023</span><span><b>Concertmistress</b>, Los Angeles Youth Philharmonic Orchestra — of 24 selected first violins, at Walt Disney Concert Hall</span></li>
     </ul>
 
-    <h2 class="sub-h"><svg class="ic"><use href="#i-medal"/></svg>Competitions &amp; awards</h2>
+    <h2 class="sub-h">Competitions &amp; awards</h2>
     <ul class="honors">
-      <li><svg class="ic"><use href="#i-medal"/></svg><span class="yr">2024</span><span><b>Top Gold Medalist</b>, Youth Solo Performance, US-Canadian International Music Competition — performance <a href="https://www.uscanadianmusiccompetition.com/about-4-1" target="_blank" rel="noopener">featured on the competition's site</a></span></li>
-      <li><svg class="ic"><use href="#i-medal"/></svg><span class="yr">2024</span><span><b>Finalist</b>, McAllister Honors Recital at the Colburn School — violinist in a piano quartet, one of the top 5 of 48 chamber groups</span></li>
-      <li><svg class="ic"><use href="#i-medal"/></svg><span class="yr">2023</span><span><b>Gold medal</b>, Youth Solo Performance, Trinity International Music Competition — a field drawn from 38 countries</span></li>
-      <li><svg class="ic"><use href="#i-medal"/></svg><span class="yr">2023</span><span><b>Second of 50</b> in both the Classical and Romantic divisions, Glory International Music Competition</span></li>
-      <li><svg class="ic"><use href="#i-medal"/></svg><span class="yr">2022</span><span><b>Third prize</b>, Category D (15 to 17), Irvine Conservatory International Competition</span></li>
+      <li><span class="yr">2024</span><span><b>Top Gold Medalist</b>, Youth Solo Performance, US-Canadian International Music Competition — performance <a href="https://www.uscanadianmusiccompetition.com/about-4-1" target="_blank" rel="noopener">featured on the competition's site</a></span></li>
+      <li><span class="yr">2024</span><span><b>Finalist</b>, McAllister Honors Recital at the Colburn School — violinist in a piano quartet, one of the top 5 of 48 chamber groups</span></li>
+      <li><span class="yr">2023</span><span><b>Gold medal</b>, Youth Solo Performance, Trinity International Music Competition — a field drawn from 38 countries</span></li>
+      <li><span class="yr">2023</span><span><b>Second of 50</b> in both the Classical and Romantic divisions, Glory International Music Competition</span></li>
+      <li><span class="yr">2022</span><span><b>Third prize</b>, Category D (15 to 17), Irvine Conservatory International Competition</span></li>
     </ul>
 
-    <h2 class="sub-h"><svg class="ic"><use href="#i-doc"/></svg>Certifications</h2>
+    <h2 class="sub-h">Certifications</h2>
     <p class="grp">Royal Conservatory of Music, 2018–2021</p>
     <ul class="honors">
-      <li><svg class="ic"><use href="#i-medal"/></svg><span class="yr">L10</span><span><b>Level 10 Comprehensive Certificate, First Class Honors</b> — violin, harmony, and music history</span></li>
-      <li><svg class="ic"><use href="#i-medal"/></svg><span class="yr">L8</span><span><b>Piano Level 8 Certificate with Distinction</b></span></li>
+      <li><span class="yr">L10</span><span><b>Level 10 Comprehensive Certificate, First Class Honors</b> — violin, harmony, and music history</span></li>
+      <li><span class="yr">L8</span><span><b>Piano Level 8 Certificate with Distinction</b></span></li>
     </ul>
-
-    <div class="out" style="margin-top:1.4rem">
-      <a class="chip" href="https://bachsocietyorchestra.org/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ext"/></svg>Bach Society Orchestra</a>
-      <a class="chip todo" href="#violin"><svg class="ic"><use href="#i-doc"/></svg>Repertoire list</a>
-      <a class="chip todo" href="#violin"><svg class="ic"><use href="#i-doc"/></svg>Concert programs</a>
-    </div>
   </div>
 </section>
 
 <!-- ═════════ SKATING ═════════ -->
-<section class="view" id="v-skating" data-accent="sky">
-  <div class="banner deep"><canvas class="bg" data-scene="traces" data-fluid data-col="sky" aria-hidden="true"></canvas><div class="wrap">
-    <span class="eyebrow"><svg class="ic"><use href="#i-skate"/></svg>Skating</span>
+<section class="view" id="v-skating">
+  <div class="banner"><canvas class="bg" data-scene="traces" data-fluid data-col="sky" aria-hidden="true"></canvas><div class="wrap">
+    <span class="eyebrow">Skating</span>
     <h1 class="page-h">Figure skating</h1>
-    <p class="page-sub">Skating since 2012: free skate, ice dance, and ice theater. U.S. Figure Skating Double Gold Medalist in skating skills and ice dance.</p>
+    <p class="page-sub">Free skate, ice dance, and ice theater since 2012, and a U.S. Figure Skating Double Gold Medalist in skating skills and ice dance</p>
   </div></div>
   <div class="wrap">
-    <h2 class="sub-h" style="margin-top:0"><svg class="ic"><use href="#i-play"/></svg>Programs</h2>
+    <h2 class="sub-h" style="margin-top:0">Programs</h2>
     <div class="media">
+      <div class="clip"><a class="thumb has-thumb" href="https://youtu.be/STsDUy8DYWA" target="_blank" rel="noopener" style="background-image:url(https://img.youtube.com/vi/STsDUy8DYWA/hqdefault.jpg)" aria-label="Play the Gold solo dance test, Westminster Waltz"><span><svg class="ic"><use href="#i-play"/></svg></span></a><div class="body"><span class="when">2024 · Solo dance test</span><h3>Gold — Westminster Waltz</h3><p>Skated as follow</p></div></div>
       <div class="clip"><a class="thumb has-thumb" href="https://youtu.be/HLyO0yE0NIg" target="_blank" rel="noopener" style="background-image:url(https://img.youtube.com/vi/HLyO0yE0NIg/hqdefault.jpg)" aria-label="Play the 2023 Nations' Cup ice theater free skate"><span><svg class="ic"><use href="#i-play"/></svg></span></a><div class="body"><span class="when">2023 · Nations' Cup</span><h3>Ice theater — free skate</h3><p>Los Angeles Ice Theater, novice — fourth</p></div></div>
       <div class="clip"><a class="thumb has-thumb" href="https://youtu.be/RrXOkxt3XGs" target="_blank" rel="noopener" style="background-image:url(https://img.youtube.com/vi/RrXOkxt3XGs/hqdefault.jpg)" aria-label="Play the 2023 Nations' Cup ice theater choreographic exercise"><span><svg class="ic"><use href="#i-play"/></svg></span></a><div class="body"><span class="when">2023 · Nations' Cup</span><h3>Ice theater — choreographic exercise</h3><p>Los Angeles Ice Theater, novice — fourth</p></div></div>
-      <div class="clip"><a class="thumb has-thumb" href="https://youtu.be/STsDUy8DYWA" target="_blank" rel="noopener" style="background-image:url(https://img.youtube.com/vi/STsDUy8DYWA/hqdefault.jpg)" aria-label="Play the Gold solo dance test, Westminster Waltz"><span><svg class="ic"><use href="#i-play"/></svg></span></a><div class="body"><span class="when">2024 · Solo dance test</span><h3>Gold — Westminster Waltz</h3><p>Follow</p></div></div>
     </div>
-    <h2 class="sub-h"><svg class="ic"><use href="#i-medal"/></svg>Medals &amp; results</h2>
+    <h2 class="sub-h">Medals &amp; results</h2>
+    <p class="grp">Tests</p>
+    <ul class="honors">
+      <li><span class="yr">2024</span><span><b>U.S. Figure Skating Double Gold Medalist</b> — skating skills and ice dance</span></li>
+      <li><span class="yr">2024</span><span><b>Gold solo dance test</b>, Westminster Waltz (follow)</span></li>
+    </ul>
     <p class="grp">Ice theater, with Los Angeles Ice Theater</p>
     <ul class="honors">
-      <li><svg class="ic"><use href="#i-medal"/></svg><span class="yr">2023</span><span><b>Fourth, novice</b> — Nations' Cup Theater on Ice, one of eight teams selected through national qualifiers to represent their countries</span></li>
-      <li><svg class="ic"><use href="#i-medal"/></svg><span class="yr">2023</span><span><b>Fourth</b> — U.S. National Theater on Ice, qualifying the team to represent the United States at the 2023 Nations' Cup</span></li>
-      <li><svg class="ic"><use href="#i-medal"/></svg><span class="yr">2023</span><span><b>First</b>, novice — Los Angeles Showcase Competition</span></li>
+      <li><span class="yr">2023</span><span><b>Fourth</b>, novice — Nations' Cup Theater on Ice, one of eight teams selected through national qualifiers to represent their countries</span></li>
+      <li><span class="yr">2023</span><span><b>Fourth</b> — U.S. National Theater on Ice, qualifying the team to represent the United States at the 2023 Nations' Cup</span></li>
+      <li><span class="yr">2023</span><span><b>First</b>, novice — Los Angeles Showcase Competition</span></li>
     </ul>
     <p class="grp">Ice dance</p>
     <ul class="honors">
-      <li><svg class="ic"><use href="#i-medal"/></svg><span class="yr">2022</span><span><b>Tenth of more than 70 skaters</b> — Pacific region solo ice dance series</span></li>
+      <li><span class="yr">2022</span><span><b>Tenth of more than 70 skaters</b> — Pacific region solo ice dance series</span></li>
     </ul>
-    <p class="grp">Tests</p>
-    <ul class="honors">
-      <li><svg class="ic"><use href="#i-medal"/></svg><span class="yr">2024</span><span><b>U.S. Figure Skating Double Gold Medalist</b> — skating skills and ice dance</span></li>
-      <li><svg class="ic"><use href="#i-medal"/></svg><span class="yr">2024</span><span><b>Gold solo dance test</b>, Westminster Waltz (follow)</span></li>
-    </ul>
-
-    <div class="out" style="margin-top:1.4rem">
-      <a class="chip todo" href="#skating"><svg class="ic"><use href="#i-ext"/></svg>Competition results</a>
-      <a class="chip todo" href="#skating"><svg class="ic"><use href="#i-ext"/></svg>Club or team page</a>
-    </div>
   </div>
 </section>
 
 <!-- ═════════ CONTACT ═════════ -->
 <section class="view" id="v-contact">
   <div class="banner"><canvas class="bg" data-scene="ribbon" data-fluid data-col="blue" aria-hidden="true"></canvas><div class="wrap">
-    <span class="eyebrow"><svg class="ic"><use href="#i-mail"/></svg>Contact</span>
-    <h1 class="page-h">Get in touch</h1>
-    <p class="page-sub">For research, consulting, or performance enquiries.</p>
+    <span class="eyebrow">Contact</span>
+    <h1 class="page-h">Contact</h1>
+    <p class="page-sub">For research, consulting, or performance inquiries, by email, LinkedIn, ORCID, or GitHub</p>
   </div></div>
   <div class="wrap">
-    <div class="grid2">
-      <div class="card"><span class="when"><svg class="ic"><use href="#i-mail"/></svg>Email</span><h3><a href="mailto:sarah_zhang@college.harvard.edu">sarah_zhang@college.harvard.edu</a></h3><p>Shown as text so visitors can copy it.</p></div>
-      <div class="card"><span class="when"><svg class="ic"><use href="#i-ext"/></svg>LinkedIn</span><h3><a href="https://www.linkedin.com/in/sarah-zhang-5678a236b/" target="_blank" rel="noopener">linkedin.com/in/sarah-zhang</a></h3><p>Professional background and recommendations.</p></div>
-      <div class="card"><span class="when"><svg class="ic"><use href="#i-book"/></svg>ORCID</span><h3><a href="https://orcid.org/0009-0001-2155-0912" target="_blank" rel="noopener">0009-0001-2155-0912</a></h3><p>Publication record. <span class="todo">Google Scholar.</span></p></div>
-      <div class="card"><span class="when"><svg class="ic"><use href="#i-code"/></svg>Code</span><h3><a href="https://github.com/sarahwz2424" target="_blank" rel="noopener">github.com/sarahwz2424</a></h3><p>EnzyHTP contributions and analysis code.</p></div>
+    <div class="about-grid even">
+      <div class="grid2 pair">
+        <div class="card"><span class="when">Email</span><h3><a href="mailto:sarah_zhang@college.harvard.edu">sarah_zhang@college.harvard.edu</a></h3></div>
+        <div class="card"><span class="when">LinkedIn</span><h3><a href="https://www.linkedin.com/in/sarah-zhang-5678a236b/" target="_blank" rel="noopener">linkedin.com/in/sarah-zhang-5678a236b</a></h3><p>Professional background and recommendations</p></div>
+        <div class="card"><span class="when">ORCID</span><h3><a href="https://orcid.org/0009-0001-2155-0912" target="_blank" rel="noopener">0009-0001-2155-0912</a></h3><p>Publication record</p></div>
+        <div class="card"><span class="when">Code</span><h3><a href="https://github.com/sarahwz2424" target="_blank" rel="noopener">github.com/sarahwz2424</a></h3><p>EnzyHTP contributions and analysis code</p></div>
+      </div>
+      <img class="photo" src="portrait.jpg" alt="Portrait of Sarah Zhang" width="864" height="1080" loading="lazy">
     </div>
   </div>
 </section>
@@ -647,7 +658,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:baseline;p
 
 <div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="Poster"><button class="btn" type="button" id="zoomClose">Close</button><img id="zoomImg" alt=""></div>
 
-<footer><div class="wrap"><span>© 2026 Sarah Zhang</span><span>Cambridge, Massachusetts</span><span style="margin-left:auto;font-family:var(--font-mono);font-size:.72rem">Prototype v3</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Sarah Zhang</span><span>Cambridge, Massachusetts</span></div></footer>
 
 <script>
 (function(){
@@ -664,7 +675,8 @@ function rnd(i){var x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
 function dot(c,x,y,r,fill,al){c.globalAlpha=al==null?1:al;c.beginPath();c.arc(x,y,r,0,TAU);c.fillStyle=fill;c.fill();c.globalAlpha=1;}
 function ring(c,x,y,r,col,w,al){c.globalAlpha=al==null?1:al;c.beginPath();c.arc(x,y,r,0,TAU);c.strokeStyle=col;c.lineWidth=w||1.5;c.stroke();c.globalAlpha=1;}
-function txt(c,s,x,y,o){o=o||{};c.font=(o.i?'italic ':'')+(o.w||400)+' '+(o.s||13)+'px "IBM Plex Sans",system-ui,sans-serif';c.fillStyle=o.c||C['ink-2'];c.textAlign=o.a||'left';c.textBaseline='middle';c.fillText(s,x,y);}
+var ZOOM=1;
+function txt(c,s,x,y,o){o=o||{};var z=o.s||13;z=Math.max(z,(z>=13?12:11)/ZOOM);c.font=(o.w||400)+' '+z.toFixed(1)+'px "IBM Plex Sans",system-ui,sans-serif';c.fillStyle=o.c||C['ink-2'];c.textAlign=o.a||'left';c.textBaseline='middle';c.fillText(s,x,y);}
 function lead(c,x1,y1,x2,y2){c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.strokeStyle=C['ink-3'];c.lineWidth=1;c.globalAlpha=.8;c.stroke();c.globalAlpha=1;dot(c,x1,y1,2.2,C['ink-3']);}
 function bz(p,u){var v=1-u;return [v*v*v*p[0]+3*v*v*u*p[2]+3*v*u*u*p[4]+u*u*u*p[6], v*v*v*p[1]+3*v*v*u*p[3]+3*v*u*u*p[5]+u*u*u*p[7]];}
 
@@ -711,13 +723,31 @@ SC.vibrio=function(c,t,st,cv){
 };
 SC.xsec=function(c,t){drawXsec(c,50,50,46,t,1,C['surface-2']);};
 
+/* interpersonal space: two people approach until their personal-space rings meet, hold, and step back */
+SC.space=function(c,t){
+  var p=sm(-.55,.55,Math.sin(t*1.4)),g=27-12*p,i,x,col;
+  dot(c,50,50,46,C['surface-2']);ring(c,50,50,46,C.line,1.5);
+  for(i=0;i<2;i++){
+    x=50+(i?g:-g);col=i?C.sky:C.gold;
+    ring(c,x,50,15,col,1.6,.45+.5*p);ring(c,x,50,9,col,1,.3);
+    dot(c,x,50,3.4,col);
+  }
+};
+
 /* ── GPCR deep mutational scan ── */
-SC.gpcr=function(c,t){
-  var p=(t%14)/14,i;
-  var dock=sm(.05,.20,p)-sm(.92,.99,p);                 /* relaxin-2 held by the LRR */
-  var act=sm(.24,.42,p)-sm(.88,.96,p);                  /* ectodomain engages the core, TM6 swings out */
-  var gp=sm(.42,.58,p)-sm(.84,.92,p);                   /* G protein coupled */
-  var arr=sm(.56,.66,p)-sm(.70,.80,p);                  /* arrestin approaches, barely recruited */
+SC.gpcr=function(c,t,st,cv){
+  /* the receptor rests until the visitor adds a ligand. st.q runs 0 → 1 as relaxin-2 binds, st.z as AZD5462 does;
+     a ligand leaves faster than it arrives, so switching from one to the other reads as a swap */
+  var i,lig=cv.getAttribute('data-ligand'),dt=st.dt||0;
+  function ease(v,on){return reduce?(on?1:0):Math.max(0,Math.min(1,(v||0)+(on?dt/4:-dt/1.5)));}
+  st.q=ease(st.q,lig==='relaxin');st.z=ease(st.z,lig==='azd');
+  var dock=sm(0,.3,st.q);                               /* relaxin-2 held by the LRR */
+  var act=sm(.3,.62,st.q);                              /* ectodomain engages the core (relaxin-2 only) */
+  var zdock=sm(0,.3,st.z);                              /* AZD5462 settles into the transmembrane domain */
+  var tm6=Math.max(act,sm(.3,.62,st.z));                /* TM6 swings out for either agonist */
+  var gp=Math.max(sm(.6,.92,st.q),sm(.6,.92,st.z));     /* G protein coupled by either */
+  var arr=.35*sm(.8,1,st.q);                            /* with relaxin-2, arrestin approaches but is barely recruited */
+  var arz=sm(.66,.96,st.z);                             /* with AZD5462, arrestin is recruited */
   var MX0=56,MX1=606,MT=250,MB=316,TCX=296,MID=(MT+MB)/2;
   function arw(x1,y1,x2,y2,col,w,al){
     var a=Math.atan2(y2-y1,x2-x1);c.globalAlpha=al==null?1:al;c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w||2;c.lineCap='round';
@@ -732,7 +762,7 @@ SC.gpcr=function(c,t){
 
   /* seven-helix core; TM6 swings away from the bundle when the receptor turns on */
   for(i=0;i<7;i++){
-    c.save();c.translate(TCX+(i-3)*27,MID);c.rotate(i===5?-act*.2:(i===6?act*.06:0));
+    c.save();c.translate(TCX+(i-3)*27,MID);c.rotate(i===5?-tm6*.2:(i===6?tm6*.06:0));
     rr(c,-10,-46,20,92,9);c.fillStyle=C.surface;c.fill();
     c.strokeStyle=i===5?C.blue:C.sky;c.lineWidth=i===5?2.2:1.5;c.stroke();c.restore();
   }
@@ -763,18 +793,30 @@ SC.gpcr=function(c,t){
   c.strokeStyle=C.gold;c.lineWidth=1.4;c.beginPath();c.moveTo(-13,5);c.lineTo(-6,13);c.stroke();c.restore();
   txt(c,'relaxin-2',rx+26,ry-6,{c:C.gold,w:500});
 
-  /* downstream: G protein couples, beta-arrestin barely does */
+  /* AZD5462, a small molecule, binds inside the helix bundle */
+  var zx=TCX+190+zdock*(40-190),zy=-30+zdock*(MT+26+30);
+  if(st.z>0){
+    c.strokeStyle=C.ink;c.lineWidth=1.6;c.fillStyle=C.surface;
+    c.beginPath();for(i=0;i<6;i++){var ha=i*TAU/6+.5;if(i)c.lineTo(zx+Math.cos(ha)*6,zy+Math.sin(ha)*6);else c.moveTo(zx+Math.cos(ha)*6,zy+Math.sin(ha)*6);}c.closePath();c.fill();c.stroke();
+    c.beginPath();c.moveTo(zx+5,zy+4);c.lineTo(zx+10,zy+9);c.stroke();
+    c.beginPath();c.arc(zx+12.5,zy+11.5,3.4,0,TAU);c.fill();c.stroke();
+    if(zdock>.9)lead(c,zx+17,zy+10,TCX+150,264);
+    var zk=sm(.8,1,zdock);txt(c,'AZD5462',zx+16+zk*(TCX+156-zx-16),zy-12+zk*(264-zy+12),{c:C.ink,w:500});
+  }
+
+  /* downstream: the G protein couples for both ligands; beta-arrestin only for AZD5462 */
   var gy=404-gp*42,gx=TCX+36;
   c.globalAlpha=.3+.7*gp;c.fillStyle=C.teal;
   c.beginPath();c.ellipse(gx,gy,21,13,-.15,0,TAU);c.fill();
   c.beginPath();c.ellipse(gx+24,gy+10,14,10,.2,0,TAU);c.fill();
   c.beginPath();c.ellipse(gx-20,gy+12,13,9,-.3,0,TAU);c.fill();c.globalAlpha=1;
-  var ay2=414-arr*26,axx=TCX-92;
-  c.globalAlpha=.16+.3*arr;c.fillStyle=C.red;
+  var ay2=414-Math.max(arr*26,arz*42),axx=TCX-92;
+  c.globalAlpha=Math.min(1,.16+.3*arr+.84*arz);c.fillStyle=C.red;
   c.beginPath();c.ellipse(axx,ay2,19,11,-.2,0,TAU);c.fill();
   c.beginPath();c.ellipse(axx+22,ay2+4,16,9,.25,0,TAU);c.fill();c.globalAlpha=1;
   if(gp>.03)arw(TCX+16,MB+10,gx-2,gy-20,C.teal,2.4,gp);
-  if(arr>.03){c.setLineDash([4,5]);arw(TCX-22,MB+10,axx+16,ay2-16,C.red,1.6,.25+arr*.35);c.setLineDash([]);}
+  if(arz>.03)arw(TCX-22,MB+10,axx+16,ay2-18,C.red,2.4,arz);
+  else if(arr>.03){c.setLineDash([4,5]);arw(TCX-22,MB+10,axx+16,ay2-16,C.red,1.6,.25+arr*.35);c.setLineDash([]);}
 
   /* labels */
   var lp=ax(.55);
@@ -782,49 +824,83 @@ SC.gpcr=function(c,t){
   lead(c,ldx-13,ldy+6,92,226);txt(c,'LDLa module',88,226,{a:'right',c:C['ink-2']});
   lead(c,(ldx+bx)/2,ldy-26,92,176);txt(c,'linker',88,176,{a:'right',c:C['ink-2']});
   lead(c,TCX+48,242,TCX+150,206);txt(c,'ECL2 / hinge',TCX+156,206,{c:C['ink-2']});
-  lead(c,TCX+58,MB-6,TCX+150,MB+4);txt(c,'TM6',TCX+156,MB+4,{c:C['ink-2']});
+  lead(c,TCX+58,MB-6,TCX+150,MB+24);txt(c,'TM6',TCX+156,MB+24,{c:C['ink-2']});
   txt(c,'G protein',gx+46,gy+6,{c:C.teal,w:500});
-  txt(c,'β-arrestin',axx-26,ay2+2,{c:C.red,a:'right'});
+  txt(c,'β-arrestin',axx-26,ay2+2,{c:C.red,a:'right',w:arz>.5?500:400});
 
   /* response, to the right */
   var BX=648,BW=206,v;
-  txt(c,'response to relaxin-2',BX,112,{s:12,c:C['ink-3']});
+  var who=st.z>st.q?(st.z>.02?2:0):(st.q>.02?1:0);
+  txt(c,who===2?'response to AZD5462':who?'response to relaxin-2':'response',BX,112,{s:12,c:C['ink-3']});
   for(i=0;i<2;i++){
     var yb=152+i*62;
-    txt(c,i?'β-arrestin recruitment':'cAMP (G protein)',BX,yb-14,{s:12.5,c:C['ink-2']});
+    txt(c,i?'β-arrestin recruitment':'cAMP (G protein)',BX,yb-14,{s:13,c:C['ink-2']});
     rr(c,BX,yb,BW,11,5);c.fillStyle=C['surface-2'];c.fill();
-    v=i?BW*(.03+.02*arr):BW*gp;
+    v=i?BW*Math.max(.03+.02*arr,arz):BW*gp;
     if(v>2){rr(c,BX,yb,v,11,5);c.fillStyle=i?C.red:C.teal;c.fill();}
   }
-  txt(c,'relaxin-2 drives the G protein arm;',BX,250,{s:12,c:C['ink-2']});
-  txt(c,'β-arrestin is barely recruited.',BX,268,{s:12,c:C['ink-2']});
-  txt(c,'schematic, not data',BX,292,{s:11,c:C['ink-3'],i:1});
+  txt(c,who===2?'AZD5462 drives both arms:':who?'relaxin-2 drives the G protein arm;':'no ligand: the receptor is at rest.',BX,250,{s:12,c:C['ink-2']});
+  txt(c,who===2?'G protein and β-arrestin.':who?'β-arrestin is barely recruited.':'add one to compare the two.',BX,268,{s:12,c:C['ink-2']});
+  txt(c,'schematic, not data',BX,292,{s:12,c:C['ink-3']});
+};
+
+/* ── industry: three small figures for the meta rail, each 160 × 80 ── */
+/* RAN index: the same indications ranked by need (left) and by funding (right); the lines cross */
+SC.rank=function(c,t){
+  var R=[5,2,0,4,1,3],i,ya,yb,u,xa=18,xb=118,y0=8,dy=10,col;
+  c.lineCap='round';
+  for(i=0;i<6;i++){
+    ya=y0+i*dy;yb=y0+R[i]*dy;col=i?C['ink-3']:C.gold;
+    c.globalAlpha=i?.55:1;c.beginPath();c.moveTo(xa,ya);c.lineTo(xb,yb);c.strokeStyle=col;c.lineWidth=i?1:1.8;c.stroke();c.globalAlpha=1;
+    dot(c,xa,ya,2.2,col);dot(c,xb,yb,2.2,col);
+    u=sm(0,1,(t*.3+i*.17)%1);dot(c,xa+(xb-xa)*u,ya+(yb-ya)*u,1.8,i?C.teal:C.gold);
+  }
+  txt(c,'need',xa,72,{s:11,a:'center',c:C['ink-3']});txt(c,'funding',xb,72,{s:11,a:'center',c:C['ink-3']});
+};
+/* dashboards: bars that refresh to new values every few seconds */
+SC.bars=function(c,t){
+  var n=7,i,k=Math.floor(t/2.6),f=sm(0,.45,(t/2.6)%1),h,top=-1,hs=[];
+  for(i=0;i<n;i++){h=.2+.75*rnd(i*3+k*7);h+=(.2+.75*rnd(i*3+(k+1)*7)-h)*f;hs.push(h);if(top<0||h>hs[top])top=i;}
+  for(i=0;i<n;i++){rr(c,8+i*18,66-hs[i]*54,10,hs[i]*54,2);c.fillStyle=i===top?C.gold:C.teal;c.globalAlpha=i===top?1:.75;c.fill();}
+  c.globalAlpha=1;c.beginPath();c.moveTo(2,67);c.lineTo(134,67);c.strokeStyle=C['ink-3'];c.lineWidth=1;c.stroke();
+};
+/* consulting: a phased twelve-month roadmap filling in */
+SC.road=function(c,t){
+  var B=[[2,50,14],[38,98,32],[86,134,50]],i,x=2+132*Math.min(1,((t*.11)%1.25)),w;
+  for(i=0;i<3;i++){
+    rr(c,B[i][0],B[i][2],B[i][1]-B[i][0],8,4);c.fillStyle=C['surface-2'];c.fill();c.strokeStyle=C.line;c.lineWidth=1;c.stroke();
+    w=Math.min(x,B[i][1])-B[i][0];
+    if(w>0){c.save();rr(c,B[i][0],B[i][2],B[i][1]-B[i][0],8,4);c.clip();c.fillStyle=C.teal;c.fillRect(B[i][0],B[i][2],w,8);c.restore();}
+  }
+  for(i=0;i<=12;i++){c.beginPath();c.moveTo(2+i*11,68);c.lineTo(2+i*11,i%3?71:74);c.strokeStyle=C['ink-3'];c.lineWidth=1;c.stroke();}
+  c.setLineDash([2,3]);c.beginPath();c.moveTo(x,8);c.lineTo(x,66);c.strokeStyle=C.gold;c.lineWidth=1;c.stroke();c.setLineDash([]);
 };
 
 /* ── Fe centre + energy trace ── */
-SC.fe=function(c,t){
-  var fx=185,fy=122,i,j,a,r,x,y;
+SC.fe=function(c,t,st,cv){
+  var fx=185,fy=122,i,j,a,r,x,y,T=+cv.getAttribute('data-temp')||1;
+  if(st.T==null||reduce)st.T=T;else st.T+=(T-st.T)*.1;T=st.T;
   for(i=0;i<5;i++){
-    a=-1.25+i*1.26+Math.sin(t*2.3+i*1.7)*.05;r=64+Math.sin(t*3.1+i*2)*3+Math.sin(t*5.3+i)*2;
+    a=-1.25+i*1.26+Math.sin(t*2.3+i*1.7)*.05*T;r=64+(Math.sin(t*3.1+i*2)*3+Math.sin(t*5.3+i)*2)*T;
     x=fx+Math.cos(a)*r;y=fy+Math.sin(a)*r;
     c.beginPath();c.moveTo(fx,fy);c.lineTo(x,y);c.strokeStyle=C['ink-3'];c.lineWidth=2;c.stroke();
     dot(c,x,y,11,C.surface);ring(c,x,y,11,i===4?C.teal:C.sky,1.8);
     txt(c,i===4?'O':'N',x,y+.5,{a:'center',s:11,w:500,c:i===4?C.teal:C.sky});
   }
-  dot(c,fx,fy,17,C.red);txt(c,'Fe',fx,fy+.5,{a:'center',w:600,c:C.bg});
+  dot(c,fx,fy,17,C.red);txt(c,'Fe',fx,fy+.5,{a:'center',w:500,c:C.bg});
   c.beginPath();
-  for(j=0;j<9;j++){x=292+j*21;y=64+j*10+(j%2?-9:9)+Math.sin(t*2.6+j*.9)*3;if(j)c.lineTo(x,y);else c.moveTo(x,y);}
+  for(j=0;j<9;j++){x=292+j*21;y=64+j*10+(j%2?-9:9)+Math.sin(t*2.6+j*.9)*3*T;if(j)c.lineTo(x,y);else c.moveTo(x,y);}
   c.strokeStyle=C.gold;c.lineWidth=2.5;c.lineJoin='round';c.lineCap='round';c.stroke();
   txt(c,'substrate',300,40,{c:C.gold,w:500});
   txt(c,'non-heme Fe center',fx,226,{a:'center'});
   var bx=520,by=34,bw=345,bh=176,cy=by+bh/2+4;
   rr(c,bx,by,bw,bh,8);c.globalAlpha=.6;c.fillStyle=C['surface-2'];c.fill();c.globalAlpha=1;c.strokeStyle=C.line;c.lineWidth=1.5;c.stroke();
-  c.globalAlpha=.14;c.fillStyle=C.sky;c.fillRect(bx+12,cy-26,bw-24,52);c.globalAlpha=1;
+  c.globalAlpha=.14;c.fillStyle=C.sky;c.fillRect(bx+12,cy-26*T,bw-24,52*T);c.globalAlpha=1;
   c.setLineDash([3,5]);c.beginPath();c.moveTo(bx+12,cy);c.lineTo(bx+bw-12,cy);c.strokeStyle=C['ink-3'];c.lineWidth=1;c.stroke();c.setLineDash([]);
   function E(u){return Math.sin(u*2.1)*.5+Math.sin(u*5.7+1)*.28+Math.sin(u*11.3+2)*.16+Math.sin(u*23.1)*.08;}
   var W=bw-36,px;c.beginPath();
-  for(px=0;px<=W;px+=2){y=cy-E(t*1.4-(W-px)/60)*46;if(px)c.lineTo(bx+14+px,y);else c.moveTo(bx+14+px,y);}
-  c.strokeStyle=C.gold;c.lineWidth=2;c.stroke();dot(c,bx+14+W,cy-E(t*1.4)*46,4,C.gold);
+  for(px=0;px<=W;px+=2){y=cy-E(t*1.4-(W-px)/60)*40*T;if(px)c.lineTo(bx+14+px,y);else c.moveTo(bx+14+px,y);}
+  c.strokeStyle=C.gold;c.lineWidth=2;c.stroke();dot(c,bx+14+W,cy-E(t*1.4)*40*T,4,C.gold);
   txt(c,'energy along the trajectory',bx+14,by+18,{s:12});
   txt(c,'spread of the fluctuations → heat capacity',bx+14,by+bh-16,{s:12,c:C.sky});
 };
@@ -837,45 +913,73 @@ function hfade(c,col,W,aL,aR,p0,p1){
   if(W<700){aL=aR=aR*.5;}
   var g=c.createLinearGradient(0,0,W,0);g.addColorStop(0,col+hx(aL));g.addColorStop(p0||.28,col+hx(aL));g.addColorStop(p1||.78,col+hx(aR));g.addColorStop(1,col+hx(aR));return g;
 }
-function fx(x,W){return W<700?.5:.2+.8*sm(W*.18,W*.72,x);}
+function fx(x,W){return W<700?.32:.2+.8*sm(W*.18,W*.72,x);}
+/* every banner follows the pointer: st.mx, st.my ease toward it and st.ma eases 0 → 1 while it is over the banner */
+function track(s){
+  var host=s.cv.parentNode;if(!host||!host.addEventListener)return;
+  host.addEventListener('pointermove',function(ev){var r=s.cv.getBoundingClientRect();s.st.px=ev.clientX-r.left;s.st.py=ev.clientY-r.top;s.st.pin=1;});
+  ['pointerleave','pointercancel'].forEach(function(n){host.addEventListener(n,function(){s.st.pin=0;});});
+  host.addEventListener('pointerup',function(ev){if(ev.pointerType==='touch')s.st.pin=0;});
+}
+/* PULL is how strongly a banner answers the pointer: 1 is obvious, 0 is none. Kept low so the headers stay background. */
+var PULL=.2;
+function ptr(st,W,H){
+  if(st.mx==null){st.mx=W*.7;st.my=H*.5;st.ma=0;}
+  if(st.px!=null){st.mx+=(st.px-st.mx)*.1;st.my+=(st.py-st.my)*.1;}
+  st.ma+=((st.pin?PULL:0)-st.ma)*.06;
+}
+function gs(d,w){return Math.exp(-d*d/(w*w));}
 
-/* about, contact: a sheet of fine lines that slowly twists */
+/* about, contact: a twisting ribbon of fine lines with a near and a far side; it leans toward the pointer and winds tighter there */
 SC.ribbon=function(c,t,st,cv,W,H){
-  var N=20,i,x,u,y,col=C[st.col],mid=H*.57,A=Math.min(H*.19,72),sp=Math.min(H*.3,96);
-  c.lineWidth=1;
+  ptr(st,W,H);
+  var N=26,i,x,u,y,th,d,k,xa,ya,col=C[st.col],mid=H*.57,A=Math.min(H*.2,76),sp=Math.min(H*.36,112),step=W<700?10:12;
+  c.lineCap='round';
   for(i=0;i<N;i++){
-    u=i/(N-1)-.5;c.beginPath();
-    for(x=-8;x<=W+8;x+=8){
-      y=mid+A*Math.sin(x*.0042+t*.2)*Math.cos(x*.0017-t*.08)+u*sp*Math.cos(x*.0052-t*.15+Math.sin(t*.05)*2)+u*u*20;
-      if(x<0)c.moveTo(x,y);else c.lineTo(x,y);
+    u=i/(N-1)-.5;c.strokeStyle=i%5===2?C.sky:col;xa=null;
+    for(x=-12;x<=W+12;x+=step){
+      k=st.ma*gs(x-st.mx,190);
+      th=x*.0052-t*.22+Math.sin(t*.07)*2+k*1.5;
+      y=mid+A*Math.sin(x*.0042+t*.2)*Math.cos(x*.0017-t*.08)+u*sp*Math.cos(th)+k*(st.my-mid)*.4;
+      d=.5+u*Math.sin(th);
+      if(xa!=null){c.globalAlpha=(.05+.5*d*d)*fx(x,W);c.lineWidth=.6+.9*d;c.beginPath();c.moveTo(xa,ya);c.lineTo(x,y);c.stroke();}
+      xa=x;ya=y;
     }
-    c.strokeStyle=hfade(c,i%5===2?C.sky:col,W,.06,.36);c.stroke();
-  }
-};
-
-/* academics: a close-packed lattice with a slow wave passing through it */
-SC.lattice=function(c,t,st,cv,W,H){
-  var sp=26,rows=Math.ceil(H/(sp*.866))+1,cols=Math.ceil(W/sp)+1,r,q,x,y,w;
-  c.fillStyle=C[st.col];
-  for(r=0;r<rows;r++)for(q=0;q<cols;q++){
-    x=q*sp+(r%2?sp/2:0);y=r*sp*.866+5;
-    w=Math.sin(x*.011+y*.019-t*.45)*.5+.5;w=w*w*w;
-    c.globalAlpha=(.08+.42*w)*fx(x,W);c.beginPath();c.arc(x,y,1.1+1.4*w,0,TAU);c.fill();
   }
   c.globalAlpha=1;
 };
 
-/* research: strands wound into a turning helix, after the flagellar filament */
+/* academics: a close-packed lattice lit by two wave sources, so the dots show the interference
+   bands of a diffraction pattern; the pointer is a third source */
+SC.lattice=function(c,t,st,cv,W,H){
+  ptr(st,W,H);
+  var sp=24,rows=Math.ceil(H/(sp*.866))+1,cols=Math.ceil(W/sp)+1,r,q,x,y,w,a,dx,dy,d;
+  var ax=W*.72+Math.cos(t*.11)*W*.08,ay=H*.2+Math.sin(t*.13)*H*.2,bx=W*.96,by=H*.75+Math.sin(t*.09)*H*.2;
+  c.fillStyle=C[st.col];
+  for(r=0;r<rows;r++)for(q=0;q<cols;q++){
+    x=q*sp+(r%2?sp/2:0);y=r*sp*.866+4;
+    dx=x-ax;dy=y-ay;a=Math.sin(Math.sqrt(dx*dx+dy*dy)*.04-t*1.5);
+    dx=x-bx;dy=y-by;a+=Math.sin(Math.sqrt(dx*dx+dy*dy)*.04-t*1.5);
+    /* Academics only: the pointer is undone from PULL here, so this banner answers at a moderate strength, between the quiet headers and full */
+    if(st.ma>.002){dx=x-st.mx;dy=y-st.my;d=Math.sqrt(dx*dx+dy*dy);a+=st.ma/PULL*1.3*Math.sin(d*.06-t*3.2)*Math.exp(-d/240);}
+    w=Math.max(0,Math.min(1,a*.3+.5));w=w*w;
+    c.globalAlpha=(.08+.82*w)*fx(x,W);c.beginPath();c.arc(x,y,1+2.4*w,0,TAU);c.fill();
+  }
+  c.globalAlpha=1;
+};
+
+/* research: strands wound into a turning helix, after the flagellar filament; it swells under the pointer */
 SC.helix=function(c,t,st,cv,W,H){
-  var n=6,i,x,ph,d,A,ya,yb,xa,x0=W<700?-10:W*.2,lam=Math.max(140,Math.min(W*.15,200)),Amax=Math.min(H*.17,36),col=C[st.col];
+  ptr(st,W,H);
+  var n=6,i,x,ph,d,A,ya,yb,xa,x0=W<700?-10:W*.2,lam=Math.max(140,Math.min(W*.15,200)),Amax=Math.min(H*.2,42),col=C[st.col];
   function axis(x){return H*.56+Math.sin(x*.003+t*.18)*H*.07;}
   c.lineCap='round';c.strokeStyle=col;
   for(i=0;i<n;i++){
     xa=x0;ya=axis(xa);
     for(x=x0+6;x<W+12;x+=6){
-      ph=x*TAU/lam-t*1.5+i*TAU/n;d=Math.cos(ph)*.5+.5;A=Amax*(1-Math.exp(-(x-x0)/130));
+      ph=x*TAU/lam-t*1.5+i*TAU/n;d=Math.cos(ph)*.5+.5;A=Amax*(1-Math.exp(-(x-x0)/130))*(1+.7*st.ma*gs(x-st.mx,150));
       yb=axis(x)+A*Math.sin(ph);
-      c.globalAlpha=(.1+.4*d)*fx(x,W);c.lineWidth=.9+.8*d;
+      c.globalAlpha=(.1+.45*d)*fx(x,W);c.lineWidth=.9+.9*d;
       c.beginPath();c.moveTo(xa,ya);c.lineTo(x,yb);c.stroke();
       xa=x;ya=yb;
     }
@@ -883,20 +987,22 @@ SC.helix=function(c,t,st,cv,W,H){
   c.globalAlpha=1;
 };
 
-/* experience: many lanes drawn together, then set out again in order */
+/* industry: many lanes drawn together, then set out again in order; the pinch follows the pointer */
 SC.streams=function(c,t,st,cv,W,H){
-  var n=11,i,j,x,x1,L,v,col=C[st.col],mid=H*.56,sp=Math.min(H*.66,200),xm=W*.56,wd=Math.max(90,W*.13);
+  ptr(st,W,H);
+  var n=11,i,j,x,x1,L,v,col=C[st.col],mid=H*.56,sp=Math.min(H*.66,200),xm=W*.56+st.ma*(st.mx-W*.56)*.7,wd=Math.max(90,W*.13);
   function Y(i,x){var g=1-.86*Math.exp(-Math.pow((x-xm)/wd,2));return mid+(i/(n-1)-.5)*sp*g;}
   c.lineCap='round';
   for(i=0;i<n;i++){
     c.beginPath();for(x=0;x<=W+8;x+=8){if(x)c.lineTo(x,Y(i,x));else c.moveTo(x,Y(i,x));}
     c.lineWidth=1;c.strokeStyle=hfade(c,col,W,.07,.2);c.stroke();
     c.strokeStyle=col;c.lineWidth=1.8;
-    for(j=0;j<3;j++){
-      v=.03+.035*rnd(i*7+j*3);L=14+rnd(i+j*11)*28;x1=((rnd(i*13+j*5)+t*v)%1)*(W+120)-60;
-      c.globalAlpha=.7*fx(x1,W);c.beginPath();c.moveTo(x1,Y(i,x1));
-      for(x=x1+4;x<=x1+L;x+=4)c.lineTo(x,Y(i,x));
-      c.stroke();
+    for(j=0;j<4;j++){
+      v=.035+.045*rnd(i*7+j*3);L=16+rnd(i+j*11)*32;x1=((rnd(i*13+j*5)+t*v)%1)*(W+120)-60;
+      for(x=x1;x<x1+L;x+=4){
+        c.globalAlpha=.75*fx(x,W)*(x-x1+4)/L;c.beginPath();c.moveTo(x,Y(i,x));c.lineTo(x+4,Y(i,x+4));c.stroke();
+      }
+      dot(c,x1+L,Y(i,x1+L),1.8,col,.9*fx(x1+L,W));
     }
     c.globalAlpha=1;
   }
@@ -910,7 +1016,7 @@ SC.strings=function(c,t,st,cv,W,H){
   for(i=0;i<4;i++){
     y0=top+i*gap;last=st.pl[i]==null?-99:st.pl[i];
     a1=Math.sin(t*.31+i*1.9);a2=Math.sin(t*.23+i*2.7+1);a3=Math.sin(t*.17+i*.8+2)*.7;
-    A=Math.min(gap*.46,gap*.13*(1+2.4*Math.exp(-(t-last)/1.1)));
+    A=Math.min(gap*.46,gap*.13*(1+.5*Math.exp(-(t-last)/1.1)));
     c.beginPath();
     for(x=0;x<=W+8;x+=8){if(x)c.lineTo(x,y0-env(x/W));else c.moveTo(x,y0-env(0));}
     for(x=W+8;x>=0;x-=8)c.lineTo(x,y0+env(x/W));
@@ -931,7 +1037,7 @@ INIT.strings=function(s){
 
 /* skating: two edges tracing lobes and end loops, the marks fading behind them */
 SC.traces=function(c,t,st,cv,W,H){
-  var cx=W<700?W*.5:W*.6,cy=H*.46,a=Math.min(W*.36,440),cc=H*.19,b=H*.125,n=5,th=t*.16,N=250,k,pa,pb;
+  var cx=W<700?W*.5:W*.6,cy=H*.46,a=Math.min(W*.36,440),cc=H*.19,b=H*.125,n=5,th=t*.2,N=250,k,pa,pb;
   function P(q){return [cx+a*Math.cos(q)+b*Math.cos(n*q),cy+cc*Math.sin(q)-b*Math.sin(n*q)];}
   function Q(q){var p=P(q),p2=P(q+.004),dx=p2[0]-p[0],dy=p2[1]-p[1],l=Math.sqrt(dx*dx+dy*dy)||1;return [p[0]-dy/l*9,p[1]+dx/l*9];}
   c.lineCap='round';
@@ -954,7 +1060,7 @@ var scenes=[];
 function fit(s){var w=s.cv.clientWidth;if(!w)return false;if(s.fluid){var h=s.cv.clientHeight;if(!h)return false;s.vw=w;s.vh=h;}var d=Math.min(window.devicePixelRatio||1,2),W=Math.round(w*d),H=Math.round(w*s.vh/s.vw*d);if(s.cv.width!==W||s.cv.height!==H){s.cv.width=W;s.cv.height=H;}s.k=W/s.vw;return true;}
 function render(s){
   if(!fit(s))return;var c=s.c;
-  c.setTransform(s.k,0,0,s.k,0,0);c.clearRect(0,0,s.vw,s.vh);c.globalAlpha=1;c.setLineDash([]);
+  ZOOM=s.cv.clientWidth/s.vw;c.setTransform(s.k,0,0,s.k,0,0);c.clearRect(0,0,s.vw,s.vh);c.globalAlpha=1;c.setLineDash([]);
   try{s.draw(c,s.t,s.st,s.cv,s.vw,s.vh);}catch(e){if(!s.err){s.err=1;if(window.console)console.error(e);}}
 }
 function renderAll(){scenes.forEach(render);}
@@ -962,7 +1068,7 @@ function renderAll(){scenes.forEach(render);}
   var name=cv.getAttribute('data-scene'),s={cv:cv,c:cv.getContext('2d'),vw:+cv.getAttribute('data-w'),vh:+cv.getAttribute('data-h'),draw:SC[name],st:{col:cv.getAttribute('data-col')||'blue'},t:2.6,vis:false,paused:false,k:1,fluid:cv.hasAttribute('data-fluid')};
   if(!s.draw||!s.c)return;
   if(!s.fluid)cv.style.aspectRatio=s.vw+' / '+s.vh;
-  scenes.push(s);if(INIT[name])INIT[name](s);
+  scenes.push(s);if(s.fluid)track(s);if(INIT[name])INIT[name](s);
 });
 function byId(id){for(var i=0;i<scenes.length;i++)if(scenes[i].cv.id===id)return scenes[i];return null;}
 if('IntersectionObserver' in window){
@@ -970,9 +1076,20 @@ if('IntersectionObserver' in window){
   scenes.forEach(function(s){io.observe(s.cv);});
 }else scenes.forEach(function(s){s.vis=true;});
 var last=0;
-function frame(now){var dt=Math.min(.05,(now-last)/1000)||0;last=now;scenes.forEach(function(s){if(s.vis&&!s.paused){s.t+=dt;render(s);}});requestAnimationFrame(frame);}
+function frame(now){var dt=Math.min(.05,(now-last)/1000)||0;last=now;scenes.forEach(function(s){if(s.vis&&!s.paused){s.t+=dt;s.st.dt=dt;render(s);s.st.dt=0;}});requestAnimationFrame(frame);}
 
 [].forEach.call(document.querySelectorAll('[data-pause]'),function(b){b.addEventListener('click',function(){var s=byId(b.getAttribute('data-pause'));if(!s)return;s.paused=!s.paused;b.textContent=s.paused?'Play':'Pause';});});
+/* a still figure (paused, or reduced motion) is redrawn until its eased values settle */
+function settle(s){if(!reduce&&!s.paused)return;var n=reduce?1:40;(function go(){s.st.dt=reduce?0:.1;render(s);s.st.dt=0;if(--n>0&&s.paused)requestAnimationFrame(go);})();}
+/* one ligand at a time: pressing a ligand's button adds it (replacing the other) or takes it away again */
+var ligBtns=[].slice.call(document.querySelectorAll('button[data-ligand]'));
+function setLigand(s,lig){s.cv.setAttribute('data-ligand',lig);ligBtns.forEach(function(b){if(b.getAttribute('data-ligand')===s.cv.id)b.textContent=(b.getAttribute('data-lig')===lig?'Remove ':'Add ')+b.getAttribute('data-name');});settle(s);}
+ligBtns.forEach(function(b){b.addEventListener('click',function(){var s=byId(b.getAttribute('data-ligand'));if(!s)return;var l=b.getAttribute('data-lig');setLigand(s,s.cv.getAttribute('data-ligand')===l?'off':l);});});
+[].forEach.call(document.querySelectorAll('input[data-set]'),function(r){r.addEventListener('input',function(){var s=byId(r.getAttribute('data-set'));if(!s)return;s.cv.setAttribute(r.getAttribute('data-attr'),r.value);settle(s);});});
+/* clicking a figure does the same as its first button; the receptor figure steps through its ligands */
+[].forEach.call(document.querySelectorAll('canvas[data-click]'),function(cv){cv.addEventListener('click',function(){
+  if(cv.getAttribute('data-click')==='ligand'){var s=byId(cv.id),l=cv.getAttribute('data-ligand');if(s)setLigand(s,l==='relaxin'?'azd':l==='azd'?'off':'relaxin');return;}
+  var b=document.querySelector('button[data-'+cv.getAttribute('data-click')+'="'+cv.id+'"]');if(b)b.click();});});
 [].forEach.call(document.querySelectorAll('[data-sheath]'),function(b){b.addEventListener('click',function(){var s=byId(b.getAttribute('data-sheath'));if(!s)return;var off=s.cv.getAttribute('data-sheath')==='off';s.cv.setAttribute('data-sheath',off?'on':'off');b.textContent=off?'Remove sheath':'Restore sheath';if(reduce||s.paused){s.st.sh=off?1:0;render(s);}});});
 
 /* ── pages ── */
@@ -983,10 +1100,13 @@ function route(){
   if(h===current)return;var first=!current;current=h;
   views.forEach(function(v){var on=v.id==='v-'+h;v.classList.toggle('on',on);v.classList.toggle('enter',on&&!first);});
   links.forEach(function(a){var on=a.getAttribute('href')==='#'+h;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','page');if(a.scrollIntoView)try{a.scrollIntoView({block:'nearest',inline:'center'});}catch(e){}}else a.removeAttribute('aria-current');});
+  document.title=(h==='about'?'':h.charAt(0).toUpperCase()+h.slice(1)+' · ')+'Sarah Zhang';
   window.scrollTo(0,0);
   setTimeout(renderAll,30);
 }
 window.addEventListener('hashchange',route);
+/* the skip link moves focus without touching the hash, which the router owns */
+document.querySelector('.skip').addEventListener('click',function(e){e.preventDefault();document.getElementById('main').focus();});
 
 /* ── theme ── */
 try{var saved=localStorage.getItem('sz-theme');if(saved==='light'||saved==='dark')root.setAttribute('data-theme',saved);}catch(e){}
@@ -1008,7 +1128,7 @@ document.addEventListener('click',function(e){
 document.getElementById('zoomClose').addEventListener('click',zClose);
 zImg.addEventListener('click',function(){zoom.classList.toggle('big');});
 zoom.addEventListener('click',function(e){if(e.target===zoom)zClose();});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!zoom.hidden)zClose();});
+document.addEventListener('keydown',function(e){if(zoom.hidden)return;if(e.key==='Escape')zClose();else if(e.key==='Tab'){e.preventDefault();document.getElementById('zoomClose').focus();}});
 
 readColors();route();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(renderAll);
