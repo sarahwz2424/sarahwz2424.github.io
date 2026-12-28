@@ -49,6 +49,8 @@
 </script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232a5c9a'/><text x='16' y='23' font-family='Georgia,serif' font-size='16' fill='%23ffffff' text-anchor='middle'>SZ</text></svg>">
 <title>Sarah Zhang — Chemistry and Economics at Harvard</title>
+<!-- theme is chosen before first paint: a saved choice wins, otherwise the first visit follows the system setting -->
+<script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem('sz-theme');}catch(e){}if(t==='light'||t==='dark')r.setAttribute('data-theme',t);else if(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)r.setAttribute('data-theme','light');})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400&display=swap">
@@ -101,7 +103,7 @@ main{flex:1 0 auto}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--bg)}
 .wrap{max-width:var(--maxw);margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 a{color:var(--accent)}
-a:focus-visible,button:focus-visible,canvas:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
 h1,h2,h3{font-family:var(--font-display);font-weight:500;text-wrap:balance;margin:0;line-height:1.2}
 .ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
@@ -111,6 +113,7 @@ h1,h2,h3{font-family:var(--font-display);font-weight:500;text-wrap:balance;margi
 .mark{display:inline-flex;align-items:center;height:32px;font-family:var(--font-display);font-size:18px;line-height:1;font-weight:500;text-decoration:none;color:var(--ink);white-space:nowrap}
 .nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto;min-width:0}
 .nav::-webkit-scrollbar{display:none}
+@media (max-width:700px){.nav{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent);mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent)}}
 .nav a{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;font-size:14px;color:var(--ink-2);text-decoration:none;white-space:nowrap;border-radius:8px;border:1px solid transparent;transition:color .16s var(--ease),background-color .16s var(--ease),border-color .16s var(--ease)}
 .nav a .ic{color:var(--ink-3)}
 .nav a:hover{color:var(--ink);background:var(--surface)}
@@ -173,14 +176,9 @@ h1,h2,h3{font-family:var(--font-display);font-weight:500;text-wrap:balance;margi
 .zoom img{display:block;margin:0 auto;width:100%;max-width:1200px;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:zoom-in}
 .zoom.big img{width:2400px;max-width:none;cursor:zoom-out}
 .zoom .btn{position:fixed;top:12px;right:16px;height:36px}
-
-.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
-.door{display:grid;grid-template-columns:16px 1fr;align-items:center;align-content:start;gap:4px 8px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px;min-width:0;transition:background-color .16s var(--ease),border-color .16s var(--ease)}
-.door:hover{background:var(--surface-2);border-color:var(--ink-3)}
-.door .ic{color:var(--ink-3);transition:color .16s var(--ease)}
-.door:hover .ic{color:var(--accent)}
-.door b{font-family:var(--font-display);font-size:18px;font-weight:500}
-.door span{grid-column:1/-1;font-size:14px;line-height:20px;color:var(--ink-2)}
+.zoom.wait img{display:none}
+.zoom-msg{margin:96px 0 0;text-align:center;font-size:14px;line-height:20px;color:var(--ink-2)}
+.zoom-msg:empty{display:none}
 
 /* ── figures ── */
 .fig{margin:0 0 40px;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
@@ -194,7 +192,6 @@ h1,h2,h3{font-family:var(--font-display);font-weight:500;text-wrap:balance;margi
 .ctl:active{transform:scale(.98)}
 .rng{display:inline-flex;align-items:center;gap:8px;height:32px;font-size:13px;font-weight:500;color:var(--ink-2);white-space:nowrap}
 .rng input{width:112px;margin:0;accent-color:var(--accent);cursor:pointer}
-.fig canvas[data-click]{cursor:pointer}
 .fig.inline{margin:16px 0 0}
 .fig.inline figcaption{padding:12px 16px 16px}
 
@@ -204,7 +201,7 @@ h1,h2,h3{font-family:var(--font-display);font-weight:500;text-wrap:balance;margi
 .rail{font-family:var(--font-mono);font-size:12px;line-height:20px;color:var(--ink-3)}
 .rail .org{display:block;color:var(--ink-2)}
 .rail canvas{display:block;width:160px;height:80px;margin-top:16px}
-.record h3{font-size:18px;margin-bottom:4px}
+.record h2,.record h3{font-size:18px;margin-bottom:4px}
 .role{color:var(--ink);font-size:14px;line-height:20px;font-weight:500;margin-bottom:12px}
 .record ul{margin:8px 0 0;padding-left:20px;color:var(--ink-2);display:flex;flex-direction:column;gap:8px}
 .record li{font-size:15px;line-height:24px}
@@ -229,11 +226,11 @@ h1,h2,h3{font-family:var(--font-display);font-weight:500;text-wrap:balance;margi
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,272px),1fr));gap:16px}
 .grid2.pair{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
-.card h3{font-size:16px;margin-bottom:4px;overflow-wrap:anywhere}
+.card h2,.card h3{font-size:16px;margin-bottom:4px;overflow-wrap:anywhere}
 .card p{margin:0;font-size:14px;line-height:20px;color:var(--ink-2)}
 .card .when{display:block;font-family:var(--font-mono);font-size:12px;line-height:16px;letter-spacing:.01em;color:var(--ink-3);margin-bottom:8px}
-.card h3 a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);transition:color .16s var(--ease),border-color .16s var(--ease)}
-.card h3 a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.card h2 a,.card h3 a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);transition:color .16s var(--ease),border-color .16s var(--ease)}
+.card h2 a:hover,.card h3 a:hover{color:var(--accent);border-bottom-color:var(--accent)}
 
 .honors{list-style:none;margin:0;padding:0}
 .honors li{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:baseline;padding-block:12px;border-top:1px solid var(--line);font-size:15px;line-height:24px;color:var(--ink-2)}
@@ -251,7 +248,6 @@ h1,h2,h3{font-family:var(--font-display);font-weight:500;text-wrap:balance;margi
 .clip h3{font-size:16px;margin:4px 0}
 .clip .when{font-family:var(--font-mono);font-size:12px;line-height:16px;letter-spacing:.01em;color:var(--ink-3)}
 .clip p{margin:4px 0 0;font-size:14px;line-height:20px;color:var(--ink-2)}
-
 
 footer{border-top:1px solid var(--line);color:var(--ink-3);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;padding-block:24px 40px}
@@ -285,9 +281,10 @@ main:focus{outline:none}
 .clip a.thumb.has-thumb span{background:rgba(8,18,32,.55)}
 .clip a.thumb.has-thumb:hover span{background:rgba(8,18,32,.8)}
 </style>
+<!-- without scripts there is no router, so every section is shown as one long page, each with a plain anchor the nav links can reach, and the empty animation canvases are dropped -->
+<noscript><style>.view{display:block}.view>noscript>a{display:block;scroll-margin-top:64px}canvas,.fig,#themeBtn{display:none!important}</style></noscript>
 </head>
 <body>
-
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6" pathLength="1"/><path pathLength="1" d="M4.500 20c.8-3.800 3.800-5.800 7.500-5.800s6.700 2 7.500 5.800"/></symbol>
@@ -327,7 +324,7 @@ main:focus{outline:none}
 <main id="main" tabindex="-1">
 
 <!-- ═════════ ABOUT ═════════ -->
-<section class="view" id="v-about">
+<section class="view" id="v-about"><noscript><a id="about"></a></noscript>
   <div class="banner tall"><canvas class="bg" data-scene="ribbon" data-fluid data-col="blue" aria-hidden="true"></canvas><div class="wrap">
     <div class="hero">
       <h1>Sarah Zhang</h1>
@@ -350,20 +347,11 @@ main:focus{outline:none}
       <div class="photo-fit"><img class="photo" src="portrait.jpg" alt="Portrait of Sarah Zhang" width="864" height="1080"></div>
     </div>
 
-    <h2 class="sub-h">Where to go next</h2>
-    <div class="doors">
-      <a class="door" href="#academics"><svg class="ic"><use href="#i-cap"/></svg><b>Academics</b><span>Education, the paper, posters, honors</span></a>
-      <a class="door" href="#research"><svg class="ic"><use href="#i-flask"/></svg><b>Research</b><span>Cholera flagella, GPCR mutational scans, enzyme dynamics</span></a>
-      <a class="door" href="#industry"><svg class="ic"><use href="#i-chart"/></svg><b>Industry</b><span>Business intelligence, consulting, drug-development analytics</span></a>
-      <a class="door" href="#violin"><svg class="ic"><use href="#i-fhole"/></svg><b>Violin</b><span>Performance videos</span></a>
-      <a class="door" href="#skating"><svg class="ic"><use href="#i-skate"/></svg><b>Skating</b><span>Ice dance and ice theater</span></a>
-      <a class="door" href="#contact"><svg class="ic"><use href="#i-mail"/></svg><b>Contact</b><span>Email, LinkedIn, ORCID</span></a>
-    </div>
   </div>
 </section>
 
 <!-- ═════════ ACADEMICS ═════════ -->
-<section class="view" id="v-academics">
+<section class="view" id="v-academics"><noscript><a id="academics"></a></noscript>
   <div class="banner"><canvas class="bg" data-scene="lattice" data-fluid data-col="sky" aria-hidden="true"></canvas><div class="wrap">
     <span class="eyebrow">Academics</span>
     <h1 class="page-h">Education, publications, and presentations</h1>
@@ -446,15 +434,12 @@ main:focus{outline:none}
       <li><span class="yr">2025</span><span><b>Best Poster Award</b>, Harvard Chem 10</span></li>
       <li><span class="yr">2025</span><span><b>Valedictorian</b>, Beverly Hills High School</span></li>
       <li><span class="yr">2025</span><span><b>National Merit Scholar</b></span></li>
-      <li><span class="yr">2024</span><span><b>Double Gold Medalist</b>, U.S. Figure Skating</span></li>
-      <li><span class="yr">2023</span><span><b>Concertmistress</b>, All-State String Orchestra</span></li>
-      <li><span class="yr">2023</span><span><b>Concertmistress</b>, Los Angeles Youth Philharmonic Orchestra</span></li>
     </ul>
   </div>
 </section>
 
 <!-- ═════════ RESEARCH ═════════ -->
-<section class="view" id="v-research">
+<section class="view" id="v-research"><noscript><a id="research"></a></noscript>
   <div class="banner"><canvas class="bg" data-scene="helix" data-fluid data-col="blue" aria-hidden="true"></canvas><div class="wrap">
     <span class="eyebrow">Research</span>
     <h1 class="page-h">Research experience</h1>
@@ -464,7 +449,7 @@ main:focus{outline:none}
     <div class="record" style="border-top:none;padding-top:0">
       <div class="rail"><span class="org">Oct 2025 – present</span>Harvard Medical School</div>
       <div>
-        <h3>Biological Chemistry &amp; Molecular Pharmacology</h3>
+        <h2>Biological Chemistry &amp; Molecular Pharmacology</h2>
         <div class="role">Undergraduate Research Fellow</div>
         <ul>
           <li>Run large-scale molecular dynamics simulations in CHARMM-GUI to model how individual mutations affect protein stability and ligand binding, ranking thousands of variants to prioritize experimental follow-up</li>
@@ -472,7 +457,7 @@ main:focus{outline:none}
           <li>Clone and validate RXFP1, TSHR, FSHR, and LH/CGR chimeras, and engineer mammalian cell expression and signaling assays to characterize GPCR structure–function relationships</li>
         </ul>
         <figure class="fig inline">
-          <div class="fig-scroll"><canvas id="c-gpcr" data-click="ligand" data-scene="gpcr" data-w="900" data-h="440" role="img" aria-label="Cartoon of RXFP1 in a membrane: an ectodomain made of a leucine-rich repeat horseshoe and an LDLa module on a flexible linker sits above a seven-helix core. Relaxin-2 binds the horseshoe, the LDLa module swings down onto ECL2 and the hinge, TM6 opens, and a G protein couples while beta-arrestin barely arrives"></canvas></div>
+          <div class="fig-scroll"><canvas id="c-gpcr" data-scene="gpcr" data-w="900" data-h="440" role="img" aria-label="Cartoon of RXFP1 in a membrane: an ectodomain made of a leucine-rich repeat horseshoe and an LDLa module on a flexible linker sits above a seven-helix core. Relaxin-2 binds the horseshoe, the LDLa module swings down onto ECL2 and the hinge, TM6 opens, and a G protein couples while beta-arrestin barely arrives"></canvas></div>
           <figcaption><p>Two ways to turn RXFP1 on. Relaxin-2 binds the leucine-rich repeat horseshoe; the ectodomain reorganizes so the LDLa module and linker helix press on ECL2 and the hinge, TM6 swings out, and the core couples a G protein, while β-arrestin recruitment stays near baseline. AZD5462, a small-molecule agonist, binds in the transmembrane domain instead: it also fully activates cAMP, though less potently, and unlike relaxin-2 it recruits β-arrestin. Schematic, after Figure 1 of the NRCP poster.</p>
             <div class="fig-ctl">
               <button class="ctl" type="button" data-ligand="c-gpcr" data-lig="relaxin" data-name="relaxin-2">Add relaxin-2</button>
@@ -491,7 +476,7 @@ main:focus{outline:none}
     <div class="record">
       <div class="rail"><span class="org">Jul 2024 – Jun 2025</span>Vanderbilt University</div>
       <div>
-        <h3>Department of Chemistry</h3>
+        <h2>Department of Chemistry</h2>
         <div class="role">Research Intern</div>
         <ul>
           <li>Developed new functionality in EnzyHTP, an open-source Python package, to compute heat capacity from molecular dynamics trajectories and quantum-mechanical energies</li>
@@ -517,14 +502,14 @@ main:focus{outline:none}
     <div class="record">
       <div class="rail"><span class="org">Jul – Aug 2024</span>Yale School of Medicine</div>
       <div>
-        <h3>Microbial Sciences Institute</h3>
+        <h2>Microbial Sciences Institute</h2>
         <div class="role">Research Intern</div>
         <ul>
           <li>Solved 2.73 Å and 2.98 Å in-situ cryo-EM structures of <em>Vibrio cholerae</em> sheathed and unsheathed flagella using CryoSPARC and Coot, revealing filament architecture and the spatial organization of flagellins (FlaA–FlaD) in intact cells</li>
           <li>Elucidated assembly and rotation mechanisms of sheathed flagella, with implications for bacterial motility and pathogenesis</li>
         </ul>
         <figure class="fig inline">
-          <div class="fig-scroll"><canvas id="c-vibrio" data-click="sheath" data-scene="vibrio" data-w="900" data-h="360" role="img" aria-label="Animated diagram of Vibrio cholerae: a curved cell body with a motor at one pole spinning a single sheathed flagellum, and an inset cross-section showing the filament core inside the membrane sheath"></canvas></div>
+          <div class="fig-scroll"><canvas id="c-vibrio" data-scene="vibrio" data-w="900" data-h="360" role="img" aria-label="Animated diagram of Vibrio cholerae: a curved cell body with a motor at one pole spinning a single sheathed flagellum, and an inset cross-section showing the filament core inside the membrane sheath"></canvas></div>
           <figcaption>
             <p>How <em>Vibrio cholerae</em> swims: a motor at the cell pole spins a single flagellum, and the helical wave traveling down the filament pushes the cell forward. Unlike most bacterial flagella, this one is wrapped in a sheath continuous with the outer membrane. At Yale I solved in-situ cryo-EM structures of the sheathed and unsheathed filament, at 2.73 Å and 2.98 Å, to see how the flagellins FlaA–FlaD are arranged inside intact cells.</p>
             <div class="fig-ctl">
@@ -545,7 +530,7 @@ main:focus{outline:none}
 </section>
 
 <!-- ═════════ INDUSTRY ═════════ -->
-<section class="view" id="v-industry">
+<section class="view" id="v-industry"><noscript><a id="industry"></a></noscript>
   <div class="banner"><canvas class="bg" data-scene="streams" data-fluid data-col="teal" aria-hidden="true"></canvas><div class="wrap">
     <span class="eyebrow">Industry</span>
     <h1 class="page-h">Industry experience</h1>
@@ -553,9 +538,9 @@ main:focus{outline:none}
   </div></div>
   <div class="wrap">
     <div class="record" style="border-top:none;padding-top:0">
-      <div class="rail"><span class="org">Sep 2026 – present</span>Scion<canvas data-scene="rank" data-w="160" data-h="80" role="img" aria-label="Indications ranked by unmet need on the left and by funding on the right, joined by lines that cross"></canvas></div>
+      <div class="rail"><span class="org">Sep 2026 – present</span><canvas data-still data-scene="rank" data-w="160" data-h="80" role="img" aria-label="Indications ranked by unmet need on the left and by funding on the right, joined by lines that cross"></canvas></div>
       <div>
-        <h3>Scion Life Sciences</h3>
+        <h2>Scion Life Sciences</h2>
         <div class="role">Research Assistant</div>
         <ul>
           <li>Develop the Resource Allocation Need (RAN) index, a rank-based measure of how underfunded a therapeutic indication is relative to its disease burden, across more than 150 indications</li>
@@ -568,9 +553,9 @@ main:focus{outline:none}
     </div>
 
     <div class="record">
-      <div class="rail"><span class="org">Jun 2026 – present</span>Scientist.com<canvas data-scene="bars" data-w="160" data-h="80" role="img" aria-label="A small bar chart whose bars update"></canvas></div>
+      <div class="rail"><span class="org">Jun 2026 – present</span><canvas data-still data-scene="bars" data-w="160" data-h="80" role="img" aria-label="A small bar chart with the tallest bar highlighted"></canvas></div>
       <div>
-        <h3>Scientist.com</h3>
+        <h2>Scientist.com</h2>
         <div class="role">Business Intelligence Intern</div>
         <ul>
           <li>Build and maintain 12 internal and supplier-facing performance dashboards in Reveal BI and Apache Superset, defining the KPIs and metric logic for rollout to thousands of life-science suppliers across CROs, biotech, and pharma</li>
@@ -583,9 +568,9 @@ main:focus{outline:none}
     </div>
 
     <div class="record">
-      <div class="rail"><span class="org">Jan 2026 – present</span>Harvard<canvas data-scene="road" data-w="160" data-h="80" role="img" aria-label="A three-phase roadmap across twelve months, filling in from left to right"></canvas></div>
+      <div class="rail"><span class="org">Jan 2026 – present</span><canvas data-still data-scene="road" data-w="160" data-h="80" role="img" aria-label="A three-phase roadmap across twelve months"></canvas></div>
       <div>
-        <h3>Harvard Undergraduate Consulting Group</h3>
+        <h2>Harvard Undergraduate Consulting Group</h2>
         <div class="role">Case Team Leader · previously Associate and Case Team Analyst</div>
         <ul>
           <li>Advised a global scientific research marketplace (thousands of suppliers, billions in annual R&amp;D spend) on using proprietary data assets to create new value; presented recommendations to the client C-suite</li>
@@ -601,7 +586,7 @@ main:focus{outline:none}
 </section>
 
 <!-- ═════════ VIOLIN ═════════ -->
-<section class="view" id="v-violin">
+<section class="view" id="v-violin"><noscript><a id="violin"></a></noscript>
   <div class="banner"><canvas class="bg" data-scene="strings" data-fluid data-col="red" aria-hidden="true"></canvas><div class="wrap">
     <span class="eyebrow">Violin</span>
     <h1 class="page-h">Violin performance</h1>
@@ -644,7 +629,7 @@ main:focus{outline:none}
 </section>
 
 <!-- ═════════ SKATING ═════════ -->
-<section class="view" id="v-skating">
+<section class="view" id="v-skating"><noscript><a id="skating"></a></noscript>
   <div class="banner"><canvas class="bg" data-scene="traces" data-fluid data-col="sky" aria-hidden="true"></canvas><div class="wrap">
     <span class="eyebrow">Skating</span>
     <h1 class="page-h">Figure skating</h1>
@@ -677,7 +662,7 @@ main:focus{outline:none}
 </section>
 
 <!-- ═════════ CONTACT ═════════ -->
-<section class="view" id="v-contact">
+<section class="view" id="v-contact"><noscript><a id="contact"></a></noscript>
   <div class="banner"><canvas class="bg" data-scene="ribbon" data-fluid data-col="blue" aria-hidden="true"></canvas><div class="wrap">
     <span class="eyebrow">Contact</span>
     <h1 class="page-h">Contact</h1>
@@ -686,10 +671,10 @@ main:focus{outline:none}
   <div class="wrap">
     <div class="about-grid even">
       <div class="grid2 pair">
-        <div class="card"><span class="when">Email</span><h3><a href="mailto:sarah_zhang@college.harvard.edu">sarah_zhang@college.harvard.edu</a></h3></div>
-        <div class="card"><span class="when">LinkedIn</span><h3><a href="https://www.linkedin.com/in/sarah-zhang-5678a236b/" target="_blank" rel="noopener">linkedin.com/in/sarah-zhang-5678a236b</a></h3><p>Professional background and recommendations</p></div>
-        <div class="card"><span class="when">ORCID</span><h3><a href="https://orcid.org/0009-0001-2155-0912" target="_blank" rel="noopener">0009-0001-2155-0912</a></h3><p>Publication record</p></div>
-        <div class="card"><span class="when">Code</span><h3><a href="https://github.com/sarahwz2424" target="_blank" rel="noopener">github.com/sarahwz2424</a></h3><p>EnzyHTP contributions and analysis code</p></div>
+        <div class="card"><span class="when">Email</span><h2><a href="mailto:sarah_zhang@college.harvard.edu">sarah_zhang@college.harvard.edu</a></h2></div>
+        <div class="card"><span class="when">LinkedIn</span><h2><a href="https://www.linkedin.com/in/sarah-zhang-5678a236b/" target="_blank" rel="noopener">linkedin.com/in/sarah-zhang-5678a236b</a></h2><p>Professional background and recommendations</p></div>
+        <div class="card"><span class="when">ORCID</span><h2><a href="https://orcid.org/0009-0001-2155-0912" target="_blank" rel="noopener">0009-0001-2155-0912</a></h2><p>Publication record</p></div>
+        <div class="card"><span class="when">Code</span><h2><a href="https://github.com/sarahwz2424" target="_blank" rel="noopener">github.com/sarahwz2424</a></h2><p>EnzyHTP contributions and analysis code</p></div>
       </div>
       <img class="photo" src="portrait.jpg" alt="Portrait of Sarah Zhang" width="864" height="1080" loading="lazy">
     </div>
@@ -698,7 +683,7 @@ main:focus{outline:none}
 
 </main>
 
-<div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="Poster"><button class="btn" type="button" id="zoomClose">Close</button><img id="zoomImg" alt=""></div>
+<div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="Poster"><button class="btn" type="button" id="zoomClose">Close</button><p class="zoom-msg" id="zoomMsg" role="status"></p><img id="zoomImg" alt=""></div>
 
 <footer><div class="wrap"><span>© 2026 Sarah Zhang</span><span>Cambridge, Massachusetts</span></div></footer>
 
@@ -719,6 +704,8 @@ function dot(c,x,y,r,fill,al){c.globalAlpha=al==null?1:al;c.beginPath();c.arc(x,
 function ring(c,x,y,r,col,w,al){c.globalAlpha=al==null?1:al;c.beginPath();c.arc(x,y,r,0,TAU);c.strokeStyle=col;c.lineWidth=w||1.5;c.stroke();c.globalAlpha=1;}
 var ZOOM=1;
 function txt(c,s,x,y,o){o=o||{};var z=o.s||13;z=Math.max(z,(z>=13?12:11)/ZOOM);c.font=(o.w||400)+' '+z.toFixed(1)+'px "IBM Plex Sans",system-ui,sans-serif';c.fillStyle=o.c||C['ink-2'];c.textAlign=o.a||'left';c.textBaseline='middle';c.fillText(s,x,y);}
+/* the thin dotted gold marker the three Industry figures share */
+function rule(c,x1,y1,x2,y2){c.setLineDash([2,3]);c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.strokeStyle=C.gold;c.lineWidth=1;c.stroke();c.setLineDash([]);}
 function lead(c,x1,y1,x2,y2){c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.strokeStyle=C['ink-3'];c.lineWidth=1;c.globalAlpha=.8;c.stroke();c.globalAlpha=1;dot(c,x1,y1,2.2,C['ink-3']);}
 function bz(p,u){var v=1-u;return [v*v*v*p[0]+3*v*v*u*p[2]+3*v*u*u*p[4]+u*u*u*p[6], v*v*v*p[1]+3*v*v*u*p[3]+3*v*u*u*p[5]+u*u*u*p[7]];}
 
@@ -888,34 +875,36 @@ SC.gpcr=function(c,t,st,cv){
 
 /* ── industry: three small figures for the meta rail, each 160 × 80 ── */
 /* RAN index: the same indications ranked by need (left) and by funding (right); the lines cross */
-SC.rank=function(c,t){
-  var R=[5,2,0,4,1,3],i,ya,yb,u,xa=18,xb=118,y0=8,dy=10,col;
+SC.rank=function(c){
+  var R=[5,2,0,4,1,3],i,ya,yb,xa=18,xb=118,y0=8,dy=10,col;
   c.lineCap='round';
   for(i=0;i<6;i++){
-    ya=y0+i*dy;yb=y0+R[i]*dy;col=i?C['ink-3']:C.gold;
-    c.globalAlpha=i?.55:1;c.beginPath();c.moveTo(xa,ya);c.lineTo(xb,yb);c.strokeStyle=col;c.lineWidth=i?1:1.8;c.stroke();c.globalAlpha=1;
-    dot(c,xa,ya,2.2,col);dot(c,xb,yb,2.2,col);
-    u=sm(0,1,(t*.3+i*.17)%1);dot(c,xa+(xb-xa)*u,ya+(yb-ya)*u,1.8,i?C.teal:C.gold);
+    ya=y0+i*dy;yb=y0+R[i]*dy;col=i?C['ink-3']:C.teal;
+    c.globalAlpha=i?.45:1;c.beginPath();c.moveTo(xa,ya);c.lineTo(xb,yb);c.strokeStyle=col;c.lineWidth=i?1:2;c.stroke();
+    dot(c,xa,ya,2.2,col);dot(c,xb,yb,2.2,col);c.globalAlpha=1;
   }
+  /* same palette as the roadmap: teal for the one that matters, muted for the rest, a dotted gold rule for the gap */
+  rule(c,xb+8,y0,xb+8,y0+R[0]*dy);
   txt(c,'need',xa,72,{s:11,a:'center',c:C['ink-3']});txt(c,'funding',xb,72,{s:11,a:'center',c:C['ink-3']});
 };
-/* dashboards: bars that refresh to new values every few seconds */
-SC.bars=function(c,t){
-  var n=7,i,k=Math.floor(t/2.6),f=sm(0,.45,(t/2.6)%1),h,top=-1,hs=[];
-  for(i=0;i<n;i++){h=.2+.75*rnd(i*3+k*7);h+=(.2+.75*rnd(i*3+(k+1)*7)-h)*f;hs.push(h);if(top<0||h>hs[top])top=i;}
-  for(i=0;i<n;i++){rr(c,8+i*18,66-hs[i]*54,10,hs[i]*54,2);c.fillStyle=i===top?C.gold:C.teal;c.globalAlpha=i===top?1:.75;c.fill();}
-  c.globalAlpha=1;c.beginPath();c.moveTo(2,67);c.lineTo(134,67);c.strokeStyle=C['ink-3'];c.lineWidth=1;c.stroke();
+/* dashboards: a still bar chart with its tallest bar picked out */
+SC.bars=function(c){
+  var n=7,i,h,top=-1,hs=[];
+  for(i=0;i<n;i++){h=.2+.75*rnd(i*3+7);hs.push(h);if(top<0||h>hs[top])top=i;}
+  for(i=0;i<n;i++){rr(c,8+i*18,66-hs[i]*54,10,hs[i]*54,2);if(i===top){c.fillStyle=C.teal;c.fill();}else{c.fillStyle=C['surface-2'];c.fill();c.strokeStyle=C.line;c.lineWidth=1;c.stroke();}}
+  rule(c,2,66-hs[top]*54,134,66-hs[top]*54);
+  c.beginPath();c.moveTo(2,67);c.lineTo(134,67);c.strokeStyle=C['ink-3'];c.lineWidth=1;c.stroke();
 };
-/* consulting: a phased twelve-month roadmap filling in */
-SC.road=function(c,t){
-  var B=[[2,50,14],[38,98,32],[86,134,50]],i,x=2+132*Math.min(1,((t*.11)%1.25)),w;
+/* consulting: a phased twelve-month roadmap, stopped at month six */
+SC.road=function(c){
+  var B=[[2,50,14],[38,98,32],[86,134,50]],i,x=68,w;
   for(i=0;i<3;i++){
     rr(c,B[i][0],B[i][2],B[i][1]-B[i][0],8,4);c.fillStyle=C['surface-2'];c.fill();c.strokeStyle=C.line;c.lineWidth=1;c.stroke();
     w=Math.min(x,B[i][1])-B[i][0];
     if(w>0){c.save();rr(c,B[i][0],B[i][2],B[i][1]-B[i][0],8,4);c.clip();c.fillStyle=C.teal;c.fillRect(B[i][0],B[i][2],w,8);c.restore();}
   }
   for(i=0;i<=12;i++){c.beginPath();c.moveTo(2+i*11,68);c.lineTo(2+i*11,i%3?71:74);c.strokeStyle=C['ink-3'];c.lineWidth=1;c.stroke();}
-  c.setLineDash([2,3]);c.beginPath();c.moveTo(x,8);c.lineTo(x,66);c.strokeStyle=C.gold;c.lineWidth=1;c.stroke();c.setLineDash([]);
+  rule(c,x,8,x,66);
 };
 
 /* ── Fe centre + energy trace ── */
@@ -1107,7 +1096,7 @@ function render(s){
 }
 function renderAll(){scenes.forEach(render);}
 [].forEach.call(document.querySelectorAll('canvas[data-scene]'),function(cv){
-  var name=cv.getAttribute('data-scene'),s={cv:cv,c:cv.getContext('2d'),vw:+cv.getAttribute('data-w'),vh:+cv.getAttribute('data-h'),draw:SC[name],st:{col:cv.getAttribute('data-col')||'blue'},t:2.6,vis:false,paused:false,k:1,fluid:cv.hasAttribute('data-fluid')};
+  var name=cv.getAttribute('data-scene'),s={cv:cv,c:cv.getContext('2d'),vw:+cv.getAttribute('data-w'),vh:+cv.getAttribute('data-h'),draw:SC[name],st:{col:cv.getAttribute('data-col')||'blue'},t:2.6,vis:false,paused:cv.hasAttribute('data-still'),k:1,fluid:cv.hasAttribute('data-fluid')};
   if(!s.draw||!s.c)return;
   if(!s.fluid)cv.style.aspectRatio=s.vw+' / '+s.vh;
   scenes.push(s);if(s.fluid)track(s);if(INIT[name])INIT[name](s);
@@ -1128,10 +1117,6 @@ var ligBtns=[].slice.call(document.querySelectorAll('button[data-ligand]'));
 function setLigand(s,lig){s.cv.setAttribute('data-ligand',lig);ligBtns.forEach(function(b){if(b.getAttribute('data-ligand')===s.cv.id)b.textContent=(b.getAttribute('data-lig')===lig?'Remove ':'Add ')+b.getAttribute('data-name');});settle(s);}
 ligBtns.forEach(function(b){b.addEventListener('click',function(){var s=byId(b.getAttribute('data-ligand'));if(!s)return;var l=b.getAttribute('data-lig');setLigand(s,s.cv.getAttribute('data-ligand')===l?'off':l);});});
 [].forEach.call(document.querySelectorAll('input[data-set]'),function(r){r.addEventListener('input',function(){var s=byId(r.getAttribute('data-set'));if(!s)return;s.cv.setAttribute(r.getAttribute('data-attr'),r.value);settle(s);});});
-/* clicking a figure does the same as its first button; the receptor figure steps through its ligands */
-[].forEach.call(document.querySelectorAll('canvas[data-click]'),function(cv){cv.addEventListener('click',function(){
-  if(cv.getAttribute('data-click')==='ligand'){var s=byId(cv.id),l=cv.getAttribute('data-ligand');if(s)setLigand(s,l==='relaxin'?'azd':l==='azd'?'off':'relaxin');return;}
-  var b=document.querySelector('button[data-'+cv.getAttribute('data-click')+'="'+cv.id+'"]');if(b)b.click();});});
 [].forEach.call(document.querySelectorAll('[data-sheath]'),function(b){b.addEventListener('click',function(){var s=byId(b.getAttribute('data-sheath'));if(!s)return;var off=s.cv.getAttribute('data-sheath')==='off';s.cv.setAttribute('data-sheath',off?'on':'off');b.textContent=off?'Remove sheath':'Restore sheath';if(reduce||s.paused){s.st.sh=off?1:0;render(s);}});});
 
 /* ── pages ── */
@@ -1151,7 +1136,6 @@ window.addEventListener('hashchange',route);
 document.querySelector('.skip').addEventListener('click',function(e){e.preventDefault();document.getElementById('main').focus();});
 
 /* ── theme ── */
-try{var saved=localStorage.getItem('sz-theme');if(saved==='light'||saved==='dark')root.setAttribute('data-theme',saved);}catch(e){}
 document.getElementById('themeBtn').addEventListener('click',function(){
   var next=root.getAttribute('data-theme')==='light'?'dark':'light';root.setAttribute('data-theme',next);
   try{localStorage.setItem('sz-theme',next);}catch(e){}
@@ -1160,11 +1144,15 @@ if('MutationObserver' in window)new MutationObserver(function(){readColors();ren
 window.addEventListener('resize',renderAll);
 
 /* poster viewer: any link marked data-zoom opens its image over the page */
-var zoom=document.getElementById('zoom'),zImg=document.getElementById('zoomImg'),zBack=null;
+var zoom=document.getElementById('zoom'),zImg=document.getElementById('zoomImg'),zMsg=document.getElementById('zoomMsg'),zBack=null;
+/* the poster is a large file: say so while it arrives, and say so if it does not */
+function zReady(){zoom.classList.remove('wait');zMsg.textContent='';}
+zImg.addEventListener('load',zReady);
+zImg.addEventListener('error',function(){if(!zoom.hidden)zMsg.textContent='The poster could not be loaded';});
 function zClose(){zoom.hidden=true;zoom.classList.remove('big');if(zBack)zBack.focus();}
 document.addEventListener('click',function(e){
   var a=e.target.closest?e.target.closest('a[data-zoom]'):null;if(!a)return;
-  e.preventDefault();zBack=a;zImg.src=a.getAttribute('href');zImg.alt=a.getAttribute('data-zoom');zoom.setAttribute('aria-label',a.getAttribute('data-zoom'));
+  e.preventDefault();zBack=a;zoom.classList.add('wait');zMsg.textContent='Loading poster…';zImg.src=a.getAttribute('href');if(zImg.complete&&zImg.naturalWidth)zReady();zImg.alt=a.getAttribute('data-zoom');zoom.setAttribute('aria-label',a.getAttribute('data-zoom'));
   zoom.hidden=false;zoom.scrollTop=0;zoom.scrollLeft=0;document.getElementById('zoomClose').focus();
 });
 document.getElementById('zoomClose').addEventListener('click',zClose);
